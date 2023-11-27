@@ -6,9 +6,16 @@ function App() {
       <h2>
         Arpeggio tab generato&#205;
       </h2>
-      <div>
-        
+
+      <div className='content'>
+        <div className='input'>
+          input
+        </div>
+        <div className='output'>
+          output
+        </div>
       </div>
+
     </div>
   );
 }

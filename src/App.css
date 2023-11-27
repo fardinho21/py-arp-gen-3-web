@@ -2,9 +2,20 @@
   font-family: pastorOfMuppets;
   src: url(PastorofMuppets.TTF);
 }
+
 .App
 {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
 
+.content
+{
+  display: flex; 
+  flex-direction: column;
+  text-align: center;
+  border: 1px solid green;
 }
 
 h2
