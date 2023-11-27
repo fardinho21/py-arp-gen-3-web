@@ -1,4 +1,5 @@
 import './App.css';
+import UserInput from './components/UserInput';
 
 function App() {
   return (
@@ -9,7 +10,7 @@ function App() {
 
       <div className='content'>
         <div className='input'>
-          input
+          <UserInput />
         </div>
         <div className='output'>
           output
