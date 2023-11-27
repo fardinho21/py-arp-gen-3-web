@@ -1,5 +1,6 @@
 import './App.css';
 import UserInput from './components/UserInput';
+import ArpeggioOutput from './components/ArpeggioOutput';
 
 function App() {
   return (
@@ -13,7 +14,7 @@ function App() {
           <UserInput />
         </div>
         <div className='output'>
-          output
+          <ArpeggioOutput />
         </div>
       </div>
 

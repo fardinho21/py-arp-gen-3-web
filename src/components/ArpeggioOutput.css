@@ -1,0 +1,20 @@
+.ArpeggioOutput
+{
+ padding: 1rem;
+ background: black;
+}
+
+.output-wrapper
+{
+    margin: 1rem;
+}
+
+p
+{
+    width: 100%;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 10px;
+    color: red;
+    background: black;
+
+}

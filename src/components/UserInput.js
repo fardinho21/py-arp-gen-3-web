@@ -2,6 +2,10 @@ import "./UserInput.css"
 
 const UserInput = (props) => 
 {
+
+    // TODO add fetch workflows for submitting user request to backend service
+    // TODO add backend service
+    // TODO
     const adjustSelectedStartingStringOctaveRangeOptions = () => 
     {
 

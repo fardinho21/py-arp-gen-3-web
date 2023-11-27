@@ -7,4 +7,6 @@
 select
 {
     margin: 1rem;
+    color: red;
+    background: black;
 }
