@@ -16,13 +16,6 @@ const UserInput = (props) =>
         }
     }, [selectedInput])
 
-
-    // TODO adjust the available optiosn when a string is chosen
-    const adjustSelectedStartingStringOctaveRangeOptions = () => 
-    {
-
-    }
-
     // TODO send a request to backend to process request.
     const onGenerate = (event) =>
     {
