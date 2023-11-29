@@ -10,3 +10,21 @@ select
     color: red;
     background: black;
 }
+
+button
+{
+    padding: 1rem;
+    transition: 1s;
+    background: black;
+    color: goldenrod;
+    border-radius: 15px;
+}
+
+button:hover
+{
+    color: red;
+    background: radial-gradient(transparent, rgba(0,0,0,0.5), red 100%);
+    border: inset 2px red;
+    box-sizing: border-box;
+    cursor:crosshair;
+}

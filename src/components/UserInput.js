@@ -81,6 +81,8 @@ const UserInput = (props) =>
                 <option>B(4)</option>
                 <option>e(5)</option>
             </select>
+
+            <button>Generate!</button>
         </div>
     )
 }
