@@ -15,79 +15,53 @@ const UserInput = (props) =>
         <div className="UserInput">
             <label for="root-note">Root Note: </label>
             <select name="root-note">
-                <option>
-                    (C,B#)
-                </option>
-                <option>
-                    (C#,Db)
-                </option>
-                <option>
-                    (D)
-                </option>
-                <option>
-                    (D#,Eb)
-                </option>
-                <option>
-                    (E)
-                </option>
-                <option>
-                    (F,E#)
-                </option>
-                <option>
-                    (F#,Gb)
-                </option>
-                <option>
-                    (G)
-                </option>
-                <option>
-                    (G#,Ab)
-                </option>
-                <option>
-                    (A)
-                </option>
-                <option>
-                    (A#,Bb)
-                </option>
-                <option>
-                    (B,Cb)
-                </option>
+                <option value="C">(C,B#)</option>
+                <option value="C#">(C#,Db)</option>
+                <option value="D">(D)</option>
+                <option value="D#">(D#,Eb)</option>
+                <option value="E">(E)</option>
+                <option value="F">(F,E#)</option>
+                <option value="F#">(F#,Gb)</option>
+                <option value="G">(G)</option>
+                <option value="G#">(G#,Ab)</option>
+                <option value="A">(A)</option>
+                <option value="A#">(A#,Bb)</option>
+                <option value="B">(B,Cb)</option>
             </select>
 
             <label for="scale">Scale: </label>
             <select name="scale">
-                <option>Ionian</option>
-                <option>Dorian</option>
-                <option>Phrygian</option>
-                <option>Lydian</option>
-                <option>Mixolydian</option>
-                <option>Aeolian</option>
-                <option>Locrian</option>
-                <option>Whole Tone</option>
-                <option>Diminished</option>
-                <option>Melodic Minor</option>
-                <option>Harmonic Minor</option>
-                <option>Phrygian Dominant</option>
-                <option>Augmented</option>
-                <option>Altered</option>
-                
+                <option value="ion">Ionian</option>
+                <option value="dor">Dorian</option>
+                <option value="phr">Phrygian</option>
+                <option value="lyd">Lydian</option>
+                <option value="myx">Mixolydian</option>
+                <option value="aeo">Aeolian</option>
+                <option value="loc">Locrian</option>
+                <option value="mel">Melodic Minor</option>
+                <option value="har">Harmonic Minor</option>
+                <option value="aug">Augmented</option>
+                <option value="alt">Altered</option>
+                <option value="wht">Whole Tone</option>
+                <option value="dim">Diminished</option>                
             </select>
 
             <label for="starting-string">Starting String: </label>
             <select name="starting-string">
-                <option>E(0)</option>
-                <option>A(1)</option>
-                <option>D(2)</option>
-                <option>G(3)</option>
-                <option>B(4)</option>
-                <option>e(5)</option>
+                <option value="0">E(0)</option>
+                <option value="1">A(1)</option>
+                <option value="2">D(2)</option>
+                <option value="3">G(3)</option>
+                <option value="4">B(4)</option>
+                <option value="5">e(5)</option>
             </select>
 
             <label for="starting-octave">Starting Octave: </label>
             <select name="starting-octave">
-                <option>2</option>
-                <option>3</option>
-                <option>4</option>
-                <option>5</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
             </select>
 
             <button>Generate!</button>
