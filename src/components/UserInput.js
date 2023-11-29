@@ -82,6 +82,14 @@ const UserInput = (props) =>
                 <option>e(5)</option>
             </select>
 
+            <label for="starting-octave">Starting Octave: </label>
+            <select name="starting-octave">
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+            </select>
+
             <button>Generate!</button>
         </div>
     )

@@ -23,7 +23,7 @@ button
 
 button:hover
 {
-    color: red;
+    color: yellow;
     background: radial-gradient(transparent, rgba(0,0,0,0.5), red 100%);
     border: inset 2px red;
     box-sizing: border-box;
