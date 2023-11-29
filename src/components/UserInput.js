@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import "./UserInput.css"
 
 const UserInput = (props) => 
@@ -9,8 +9,17 @@ const UserInput = (props) =>
     // TODO add workflows for enabling the generate button; this should happen when all select boxes have a non-empty value.
 
     const [generateButtonDisabled, toggleGenerateButton] = useState(true);
-
     const [selectedInput, setSelectedInput] = useState({note:"", scale:"",stringIndex:"", octave:""})
+
+    useEffect(() => {
+        if (selectedInput.note !== "" && 
+            selectedInput.scale !== "" && 
+            selectedInput.stringIndex !== "" && 
+            selectedInput.octave !== "")
+        {  
+            toggleGenerateButton(false);
+        }
+    }, [selectedInput])
 
     const adjustSelectedStartingStringOctaveRangeOptions = () => 
     {
