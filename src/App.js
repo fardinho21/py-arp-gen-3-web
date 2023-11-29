@@ -1,6 +1,7 @@
 import './App.css';
 import UserInput from './components/UserInput';
 import ArpeggioOutput from './components/ArpeggioOutput';
+import { BackendService } from './services/BackendService';
 
 function App() {
   return (
