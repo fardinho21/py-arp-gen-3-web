@@ -29,3 +29,17 @@ button:hover
     box-sizing: border-box;
     cursor:crosshair;
 }
+
+button:disabled
+{
+    color: grey;
+    transition: 0;
+    background: black;
+    border: none;
+
+}
+
+button:disabled:hover
+{
+    cursor: not-allowed;
+}

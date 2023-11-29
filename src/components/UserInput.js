@@ -1,3 +1,4 @@
+import { useState } from "react"
 import "./UserInput.css"
 
 const UserInput = (props) => 
@@ -5,16 +6,37 @@ const UserInput = (props) =>
 
     // TODO add fetch workflows for submitting user request to backend service
     // TODO add backend service
-    // TODO
+    // TODO add workflows for enabling the generate button; this should happen when all select boxes have a non-empty value.
+
+    const [generateButtonDisabled, toggleGenerateButton] = useState(true);
+
+    const [selectedInput, setSelectedInput] = useState({note:"", scale:"",stringIndex:"", octave:""})
+
     const adjustSelectedStartingStringOctaveRangeOptions = () => 
+    {
+
+    }
+
+    const onGenerate = (event) =>
+    {
+        event.stopPropagation()
+        event.preventDefault()
+        console.log(document.getElementById("note").value)
+        console.log(document.getElementById("scale").value)
+        console.log(document.getElementById("string").value)
+        console.log(document.getElementById("octave").value)
+    }
+
+    const onSelectString = (event) => 
     {
 
     }
 
     return(
         <div className="UserInput">
-            <label for="root-note">Root Note: </label>
-            <select name="root-note">
+            <label for="note">Root Note: </label>
+            <select id="note" name="note">
+                <option value="" selected={true}>---</option>
                 <option value="C">(C,B#)</option>
                 <option value="C#">(C#,Db)</option>
                 <option value="D">(D)</option>
@@ -30,7 +52,8 @@ const UserInput = (props) =>
             </select>
 
             <label for="scale">Scale: </label>
-            <select name="scale">
+            <select id="scale" name="scale">
+                <option value="" selected={true}>---</option>
                 <option value="ion">Ionian</option>
                 <option value="dor">Dorian</option>
                 <option value="phr">Phrygian</option>
@@ -47,7 +70,8 @@ const UserInput = (props) =>
             </select>
 
             <label for="starting-string">Starting String: </label>
-            <select name="starting-string">
+            <select id="string" name="starting-string">
+                <option value="" selected={true}>---</option>
                 <option value="0">E(0)</option>
                 <option value="1">A(1)</option>
                 <option value="2">D(2)</option>
@@ -57,14 +81,15 @@ const UserInput = (props) =>
             </select>
 
             <label for="starting-octave">Starting Octave: </label>
-            <select name="starting-octave">
+            <select id="octave" name="starting-octave">
+                <option value="" selected={true}>---</option>
                 <option value="2">2</option>
                 <option value="3">3</option>
                 <option value="4">4</option>
                 <option value="5">5</option>
             </select>
 
-            <button>Generate!</button>
+            <button disabled={generateButtonDisabled} onClick={onGenerate}>Generate!</button>
         </div>
     )
 }
