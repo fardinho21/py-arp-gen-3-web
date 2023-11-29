@@ -33,14 +33,18 @@ h2
 
 label
 {
-  color: gold
+  color: gold;
+  font-family: 'Courier New', Courier, monospace;
 }
-
 
 select
 {
   text-align-last: center;
+  font-family: 'Courier New', Courier, monospace;
+  padding: 10px;
+  border-radius: 10px;
 }
+
 option
 {
   text-align: center;

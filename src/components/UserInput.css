@@ -18,6 +18,7 @@ button
     background: black;
     color: goldenrod;
     border-radius: 15px;
+    font-family: 'Courier New', Courier, monospace;
 }
 
 button:hover

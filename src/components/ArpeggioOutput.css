@@ -2,6 +2,7 @@
 {
  padding: 1rem;
  background: black;
+ border: inset 3px goldenrod;
 }
 
 .output-wrapper
