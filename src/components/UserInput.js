@@ -3,48 +3,63 @@ import "./UserInput.css"
 
 const UserInput = (props) => 
 {
-
-    // TODO add fetch workflows for submitting user request to backend service
-    // TODO add backend service
-    // TODO add workflows for enabling the generate button; this should happen when all select boxes have a non-empty value.
-
     const [generateButtonDisabled, toggleGenerateButton] = useState(true);
-    const [selectedInput, setSelectedInput] = useState({note:"", scale:"",stringIndex:"", octave:""})
+    const [selectedInput, setSelectedInput] = useState({note:"---", scale:"---",stringIndex:"---", octave:"---"})
 
     useEffect(() => {
-        if (selectedInput.note !== "" && 
-            selectedInput.scale !== "" && 
-            selectedInput.stringIndex !== "" && 
-            selectedInput.octave !== "")
+        if (selectedInput.note !== "---" && 
+            selectedInput.scale !== "---" && 
+            selectedInput.stringIndex !== "---" && 
+            selectedInput.octave !== "---")
         {  
             toggleGenerateButton(false);
         }
     }, [selectedInput])
 
+
+    // TODO adjust the available optiosn when a string is chosen
     const adjustSelectedStartingStringOctaveRangeOptions = () => 
     {
 
     }
 
+    // TODO send a request to backend to process request.
     const onGenerate = (event) =>
     {
         event.stopPropagation()
         event.preventDefault()
         console.log(document.getElementById("note").value)
         console.log(document.getElementById("scale").value)
-        console.log(document.getElementById("string").value)
-        console.log(document.getElementById("octave").value)
+        console.log(document.getElementById("starting-string").value)
+        console.log(document.getElementById("starting-octave").value)
     }
 
-    const onSelectString = (event) => 
+    const onSelect = (event) => 
     {
-
+        console.log(event.target)
+        switch (event.target.id) {
+            case "note":
+                setSelectedInput({...selectedInput, note: event.target.value})
+                break;
+            case "scale":
+                setSelectedInput({...selectedInput, scale: event.target.value})
+                break;
+            case "starting-string":
+                setSelectedInput({...selectedInput, octave: "---", stringIndex: event.target.value})
+                toggleGenerateButton(true);
+                break;
+            case "starting-octave":
+                setSelectedInput({...selectedInput, octave: event.target.value})
+                break;
+            default:
+                break;
+        }
     }
 
     return(
         <div className="UserInput">
             <label for="note">Root Note: </label>
-            <select id="note" name="note">
+            <select value={selectedInput.note} onChange={onSelect} id="note" name="note">
                 <option value="" selected={true}>---</option>
                 <option value="C">(C,B#)</option>
                 <option value="C#">(C#,Db)</option>
@@ -61,7 +76,7 @@ const UserInput = (props) =>
             </select>
 
             <label for="scale">Scale: </label>
-            <select id="scale" name="scale">
+            <select value={selectedInput.scale} onChange={onSelect} id="scale" name="scale">
                 <option value="" selected={true}>---</option>
                 <option value="ion">Ionian</option>
                 <option value="dor">Dorian</option>
@@ -79,7 +94,7 @@ const UserInput = (props) =>
             </select>
 
             <label for="starting-string">Starting String: </label>
-            <select id="string" name="starting-string">
+            <select value={selectedInput.stringIndex} onChange={onSelect} id="starting-string" name="starting-string">
                 <option value="" selected={true}>---</option>
                 <option value="0">E(0)</option>
                 <option value="1">A(1)</option>
@@ -90,12 +105,33 @@ const UserInput = (props) =>
             </select>
 
             <label for="starting-octave">Starting Octave: </label>
-            <select id="octave" name="starting-octave">
-                <option value="" selected={true}>---</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
+            <select value={selectedInput.octave} onChange={onSelect} id="starting-octave" name="starting-octave">
+                { ( selectedInput.stringIndex === "0" || 
+                    selectedInput.stringIndex === "1" ) &&
+                    <>
+                        <option value="---" selected={true}>---</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                    </>
+
+                }
+
+                { ( selectedInput.stringIndex === "2" || 
+                    selectedInput.stringIndex === "3" || 
+                    selectedInput.stringIndex === "4" ||
+                    selectedInput.stringIndex === "5" ) &&
+                    <>
+                        <option value="---" selected={true}>---</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </>
+                }
+
+                { selectedInput.stringIndex === "---" &&
+                    <option value="---" selected={true}>---</option>
+                }
+
             </select>
 
             <button disabled={generateButtonDisabled} onClick={onGenerate}>Generate!</button>
