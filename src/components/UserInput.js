@@ -7,13 +7,14 @@ import "./UserInput.css"
 const UserInput = (props) => 
 {
     const [generateButtonDisabled, toggleGenerateButton] = useState(true);
-    const [selectedInput, setSelectedInput] = useState({note:"---", scale:"---",stringIndex:"---", octave:"---"})
+    const [selectedInput, setSelectedInput] = useState({note:"---", scale:"---",stringIndex:"---", octave:"---", fretOrNote: "---"})
 
     useEffect(() => {
         if (selectedInput.note !== "---" && 
             selectedInput.scale !== "---" && 
             selectedInput.stringIndex !== "---" && 
-            selectedInput.octave !== "---")
+            selectedInput.octave !== "---" &&
+            selectedInput.fretOrNote !== "---")
         {  
             toggleGenerateButton(false);
         }
@@ -30,7 +31,8 @@ const UserInput = (props) =>
             note: document.getElementById("note").value,
             scale: document.getElementById("scale").value,
             startingString: document.getElementById("starting-string").value,
-            startingOctave: document.getElementById("starting-octave").value
+            startingOctave: document.getElementById("starting-octave").value,
+            fretOrNote: document.getElementById("fret-note").value
         }
         console.log(userInputObject)
         BackendService.submitUserInput(userInputObject)
@@ -60,6 +62,9 @@ const UserInput = (props) =>
                 break;
             case "starting-octave":
                 setSelectedInput({...selectedInput, octave: event.target.value})
+                break;
+            case "fret-note":
+                setSelectedInput({...selectedInput, fretOrNote: event.target.value});
                 break;
             default:
                 break;
@@ -142,6 +147,13 @@ const UserInput = (props) =>
                     <option value="---" selected={true}>---</option>
                 }
 
+            </select>
+
+            <label for="fret-note">Fret or Note: </label>
+            <select value={selectedInput.fretOrNote} onChange={onSelect} id="fret-note" name="fret-note">
+                <option value="---" selected={true}>---</option>
+                <option value="number">Fret</option>
+                <option value="note">Note</option>
             </select>
 
             <button disabled={generateButtonDisabled} onClick={onGenerate}>Generate!</button>
