@@ -1,9 +1,67 @@
 import './App.css';
+import { useState } from 'react';
 import UserInput from './components/UserInput';
 import ArpeggioOutput from './components/ArpeggioOutput';
 import { BackendService } from './services/BackendService';
 
-function App() {
+const App = () => 
+{
+
+  const [selectedInput, setSelectedInput] = useState({note:"---", scale:"---",stringIndex:"---", octave:"---", fretOrNote: "---"})
+  const [generateButtonDisabled, toggleGenerateButton] = useState(true);
+
+
+  const onSelect = (event) => 
+  {
+      console.log(event.target)
+      switch (event.target.id) {
+          case "note":
+              setSelectedInput({...selectedInput, note: event.target.value})
+              break;
+          case "scale":
+              setSelectedInput({...selectedInput, scale: event.target.value})
+              break;
+          case "starting-string":
+              setSelectedInput({...selectedInput, octave: "---", stringIndex: event.target.value})
+              toggleGenerateButton(true);
+              break;
+          case "starting-octave":
+              setSelectedInput({...selectedInput, octave: event.target.value})
+              break;
+          case "fret-note":
+              setSelectedInput({...selectedInput, fretOrNote: event.target.value});
+              break;
+          default:
+              break;
+      }
+  }
+
+  // TODO send a request to backend to process request.
+  const onGenerate = (event) =>
+  {
+      event.stopPropagation()
+      event.preventDefault()
+
+      var userInputObject = 
+      {
+          note: document.getElementById("note").value,
+          scale: document.getElementById("scale").value,
+          startingString: document.getElementById("starting-string").value,
+          startingOctave: document.getElementById("starting-octave").value,
+          fretOrNote: document.getElementById("fret-note").value
+      }
+      console.log(userInputObject)
+      BackendService.submitUserInput(userInputObject)
+      .then(response => 
+      {
+          response.json()
+          .then(result =>
+          {
+              console.log(result)
+          })
+      })
+  }
+
   return (
     <div className="App">
       <h2>
@@ -12,7 +70,7 @@ function App() {
 
       <div className='content'>
         <div className='input'>
-          <UserInput />
+          <UserInput generateButtonDisabled={generateButtonDisabled} toggleGenerateButton={toggleGenerateButton} onGenerate={onGenerate} onSelect={onSelect} selectedInput={selectedInput}/>
         </div>
         <div className='output'>
           <ArpeggioOutput />
