@@ -9,14 +9,33 @@
 .output-wrapper
 {
     margin: 1rem;
+    overflow-x: scroll;
+    padding: 1rem;
+}
+
+::-webkit-scrollbar
+{
+    background: black;
+    height: 40px;
+    border-radius: 5px;
+    border: solid 1px red;
+}
+
+::-webkit-scrollbar-thumb
+{
+    background: maroon;
+    border-radius: 5px;
+    border: 5px inset black;
 }
 
 p
 {
     width: 100%;
     font-family: 'Courier New', Courier, monospace;
-    font-size: 10px;
+    font-size: 15px;
     color: red;
     background: black;
-
+    box-sizing: content-box;
+    text-wrap: nowrap;
 }
+
