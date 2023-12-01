@@ -1,5 +1,8 @@
+import { BackendService } from "../services/BackendService";
 import { useState, useEffect } from "react"
 import "./UserInput.css"
+
+
 
 const UserInput = (props) => 
 {
@@ -21,10 +24,24 @@ const UserInput = (props) =>
     {
         event.stopPropagation()
         event.preventDefault()
-        console.log(document.getElementById("note").value)
-        console.log(document.getElementById("scale").value)
-        console.log(document.getElementById("starting-string").value)
-        console.log(document.getElementById("starting-octave").value)
+ 
+        var userInputObject = 
+        {
+            note: document.getElementById("note").value,
+            scale: document.getElementById("scale").value,
+            startingString: document.getElementById("starting-string").value,
+            startingOctave: document.getElementById("starting-octave").value
+        }
+        console.log(userInputObject)
+        BackendService.submitUserInput(userInputObject)
+        .then(response => 
+        {
+            response.json()
+            .then(result =>
+            {
+                console.log(result)
+            })
+        })
     }
 
     const onSelect = (event) => 
