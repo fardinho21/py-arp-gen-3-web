@@ -7,8 +7,15 @@ import { BackendService } from './services/BackendService';
 const App = () => 
 {
 
-  const [selectedInput, setSelectedInput] = useState({note:"---", scale:"---",stringIndex:"---", octave:"---", fretOrNote: "---"})
+  const [selectedInput, setSelectedInput] = useState({
+          note:"---", 
+          scale:"---",
+          stringIndex:"---", 
+          octave:"---", 
+          fretOrNote: "---"
+        })
   const [generateButtonDisabled, toggleGenerateButton] = useState(true);
+  const [arpeggio, setArpeggioObject] = useState([]);
 
 
   const onSelect = (event) => 
@@ -36,7 +43,6 @@ const App = () =>
       }
   }
 
-  // TODO send a request to backend to process request.
   const onGenerate = (event) =>
   {
       event.stopPropagation()
@@ -54,10 +60,16 @@ const App = () =>
       BackendService.submitUserInput(userInputObject)
       .then(response => 
       {
-          response.json()
-          .then(result =>
+        response.json()
+        .then(result =>
           {
-              console.log(result)
+            var temparp=[]
+            var temp = result.split("\n")
+            for (var e in temp)
+            {
+              temparp.push(temp[e])
+            }
+            setArpeggioObject(temparp)
           })
       })
   }
@@ -70,10 +82,14 @@ const App = () =>
 
       <div className='content'>
         <div className='input'>
-          <UserInput generateButtonDisabled={generateButtonDisabled} toggleGenerateButton={toggleGenerateButton} onGenerate={onGenerate} onSelect={onSelect} selectedInput={selectedInput}/>
+          <UserInput 
+            generateButtonDisabled={generateButtonDisabled} 
+            toggleGenerateButton={toggleGenerateButton} 
+            onGenerate={onGenerate} 
+            onSelect={onSelect} selectedInput={selectedInput}/>
         </div>
         <div className='output'>
-          <ArpeggioOutput />
+          <ArpeggioOutput arpeggio={arpeggio}/>
         </div>
       </div>
 
