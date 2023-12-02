@@ -1,4 +1,4 @@
-
+const port = parseInt(process.env.PORT) || 8080;
 
 // PLACEHOLDER
 const submitUserInput = (userInput) =>
@@ -11,7 +11,7 @@ const submitUserInput = (userInput) =>
         body: JSON.stringify(userInput)        
     }
 
-    return fetch("http://localhost:8080/arpgen3/submit-user-input", requestObject)
+    return fetch(`http://localhost:${port}arpgen3/submit-user-input`, requestObject)
 }
 
 
