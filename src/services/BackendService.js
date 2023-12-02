@@ -11,7 +11,7 @@ const submitUserInput = (userInput) =>
         body: JSON.stringify(userInput)        
     }
 
-    return fetch(`http://localhost:${port}arpgen3/submit-user-input`, requestObject)
+    return fetch(`http://localhost:${port}/arpgen3/submit-user-input`, requestObject)
 }
 
 
