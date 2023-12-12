@@ -2,6 +2,7 @@ import './App.css';
 import { useState } from 'react';
 import UserInput from './components/UserInput';
 import ArpeggioOutput from './components/ArpeggioOutput';
+import Modal from './components/Modal';
 import { BackendService } from './services/BackendService';
 
 const App = () => 
@@ -16,7 +17,15 @@ const App = () =>
         })
   const [generateButtonDisabled, toggleGenerateButton] = useState(true);
   const [arpeggio, setArpeggioObject] = useState([]);
+  const [displayModal, toggleModalDisplay] = useState(false)
+  var modalDisplayInterval = setInterval(() => {toggleModalDisplay(true)}, 10000);
 
+  const onModalExitButtonClick = (event) => 
+  {
+    // event.preventDefault()
+    // event.stopPropagation()
+    toggleModalDisplay(false)
+  }
 
   const onSelect = (event) => 
   {
@@ -76,6 +85,13 @@ const App = () =>
 
   return (
     <div className="App">
+      {displayModal && 
+        
+        <div className='modal-wrapper'>
+          <Modal onModalExitButtonClick={onModalExitButtonClick}/>
+        </div>
+        
+      }
       <h2>
         Arpeggio tab generato&#205;
       </h2>

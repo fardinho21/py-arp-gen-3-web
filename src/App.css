@@ -9,7 +9,18 @@
   display: flex;
   flex-direction: column;
 }
-
+.App > .modal-wrapper
+{
+  padding: auto;
+  margin: auto;
+  height: 90%;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: fixed;
+ 
+}
 .content
 {
   display: flex; 
