@@ -5,7 +5,7 @@ const ArpeggioOutput = (props) =>
     return(
         <div className="ArpeggioOutput">
             <div className="output-wrapper">
-                {props.arpeggio.map(e =>  e.length > 5 ? <p>{e}</p>: undefined)}
+                {props.arpeggio.map(e =>  e.length > 5 ? <p>{e}</p>: null)}
             </div>
         </div>
     )

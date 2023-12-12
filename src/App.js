@@ -56,7 +56,6 @@ const App = () =>
           startingOctave: document.getElementById("starting-octave").value,
           fretOrNote: document.getElementById("fret-note").value
       }
-      console.log(userInputObject)
       BackendService.submitUserInput(userInputObject)
       .then(response => 
       {
@@ -64,10 +63,11 @@ const App = () =>
         .then(result =>
           {
             var temparp=[]
-            var temp = result.split("\n")
+            var temp = result["result"].split("\n")
             for (var e in temp)
             {
-              temparp.push(temp[e])
+              var esplit = temp[e].split(" {")
+              temparp.push(esplit[0])
             }
             setArpeggioObject(temparp)
           })

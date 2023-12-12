@@ -3,7 +3,6 @@ const port = parseInt(process.env.PORT) || 8080;
 // PLACEHOLDER
 const submitUserInput = (userInput) =>
 {   
-    console.log(userInput)
     let requestObject = 
     {
         method: "POST", 
