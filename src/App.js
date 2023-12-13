@@ -1,58 +1,94 @@
 import './App.css';
-import { useState } from 'react';
+import { Component } from 'react';
 import UserInput from './components/UserInput';
 import ArpeggioOutput from './components/ArpeggioOutput';
 import Modal from './components/Modal';
 import { BackendService } from './services/BackendService';
 
-const App = () => 
+class App extends Component 
 {
-
-  const [selectedInput, setSelectedInput] = useState({
-          note:"---", 
-          scale:"---",
-          stringIndex:"---", 
-          octave:"---", 
-          fretOrNote: "---"
-        })
-  const [generateButtonDisabled, toggleGenerateButton] = useState(true);
-  const [arpeggio, setArpeggioObject] = useState([]);
-  const [displayModal, toggleModalDisplay] = useState(false)
-  var modalDisplayInterval = setInterval(() => {toggleModalDisplay(true)}, 10000);
-
-  const onModalExitButtonClick = (event) => 
+  state = {}
+  constructor(props)
   {
-    // event.preventDefault()
-    // event.stopPropagation()
-    toggleModalDisplay(false)
+    super(props)
+    this.state = 
+    {
+      selectedInput: {note:"---",scale:"---",stringIndex:"---",octave:"---",fretOrNote:"---"},
+      generateButtonDisabled: true,
+      displayModal: false,
+      modalDisplayInterval: this.setModalDisplayInterval(),
+      arpeggio: [],
+    }
+
+    this.displayModal = this.displayModal.bind(this)
+    this.setArpeggioObject = this.setArpeggioObject.bind(this)
+    this.setModalDisplayInterval = this.setModalDisplayInterval.bind(this)
+    this.toggleGenerateButton = this.toggleGenerateButton.bind(this)
+    this.onModalExitButtonClick = this.onModalExitButtonClick.bind(this)
+    this.onSelect = this.onSelect.bind(this)
+    this.onGenerate = this.onGenerate.bind(this)
   }
 
-  const onSelect = (event) => 
+  componentWillUnmount()
   {
-      console.log(event.target)
-      switch (event.target.id) {
-          case "note":
-              setSelectedInput({...selectedInput, note: event.target.value})
-              break;
-          case "scale":
-              setSelectedInput({...selectedInput, scale: event.target.value})
-              break;
-          case "starting-string":
-              setSelectedInput({...selectedInput, octave: "---", stringIndex: event.target.value})
-              toggleGenerateButton(true);
-              break;
-          case "starting-octave":
-              setSelectedInput({...selectedInput, octave: event.target.value})
-              break;
-          case "fret-note":
-              setSelectedInput({...selectedInput, fretOrNote: event.target.value});
-              break;
-          default:
-              break;
+    clearInterval(this.state.modalDisplayInterval)
+  }
+  
+  displayModal(value)
+  {
+    this.setState({displayModal: value})
+  }
+
+  setArpeggioObject(arpeggioObject)
+  {
+    this.setState({arpeggio: arpeggioObject})
+  }
+
+  setModalDisplayInterval()
+  {
+    return setInterval(() => {
+      if (!this.state.displayModal)
+        this.setState({ displayModal: true })
+    }, 15000);
+  
+  } 
+
+  toggleGenerateButton(value)
+  {
+    this.setState({generateButtonDisabled: value})
+  }
+
+  onModalExitButtonClick(event) 
+  {
+    this.setState({displayModal: false})
+  }
+
+  onSelect(event) 
+  {
+    console.log(event)
+    switch (event.target.id) {
+      case "note":
+        this.setState({selectedInput: {...this.state.selectedInput, note: event.target.value}})
+        break;
+      case "scale":
+        this.setState({selectedInput: {...this.state.selectedInput, scale: event.target.value}})
+        break;
+      case "starting-string":
+        this.setState({ selectedInput: { ...this.state.selectedInput, stringIndex: event.target.value}})
+        this.toggleGenerateButton(true);
+        break;
+      case "starting-octave":
+        this.setState({ selectedInput: { ...this.state.selectedInput, octave: event.target.value}})
+        break;
+      case "fret-note":
+        this.setState({ selectedInput: { ...this.state.selectedInput, fretOrNote: event.target.value }})
+        break;
+      default:
+        break;
       }
   }
 
-  const onGenerate = (event) =>
+  onGenerate(event)
   {
       event.stopPropagation()
       event.preventDefault()
@@ -78,39 +114,43 @@ const App = () =>
               var esplit = temp[e].split(" {")
               temparp.push(esplit[0])
             }
-            setArpeggioObject(temparp)
+            this.setArpeggioObject(temparp)
           })
       })
   }
 
-  return (
-    <div className="App">
-      {displayModal && 
-        
-        <div className='modal-wrapper'>
-          <Modal onModalExitButtonClick={onModalExitButtonClick}/>
+  render () 
+  {
+    return (
+      <div className="App">
+        {this.state.displayModal && 
+          
+          <div className='modal-wrapper'>
+            <Modal onModalExitButtonClick={this.onModalExitButtonClick}/>
+          </div>
+          
+        }
+        <h2>
+          Arpeggio tab generato&#205;
+        </h2>
+  
+        <div className='content'>
+          <div className='input'>
+            <UserInput 
+              generateButtonDisabled={this.state.generateButtonDisabled} 
+              toggleGenerateButton={this.toggleGenerateButton} 
+              onGenerate={this.onGenerate} 
+              onSelect={this.onSelect} selectedInput={this.state.selectedInput}/>
+          </div>
+          <div className='output'>
+            <ArpeggioOutput arpeggio={this.state.arpeggio}/>
+          </div>
         </div>
-        
-      }
-      <h2>
-        Arpeggio tab generato&#205;
-      </h2>
-
-      <div className='content'>
-        <div className='input'>
-          <UserInput 
-            generateButtonDisabled={generateButtonDisabled} 
-            toggleGenerateButton={toggleGenerateButton} 
-            onGenerate={onGenerate} 
-            onSelect={onSelect} selectedInput={selectedInput}/>
-        </div>
-        <div className='output'>
-          <ArpeggioOutput arpeggio={arpeggio}/>
-        </div>
+  
       </div>
-
-    </div>
-  );
+    )
+  }
+  
 }
 
 export default App;

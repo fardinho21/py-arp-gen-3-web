@@ -20,9 +20,9 @@ const UserInput = (props) =>
 
     return(
         <div className="UserInput">
-            <label for="note">Root Note: </label>
-            <select value={props.selectedInput.note} onChange={props.onSelect} id="note" name="note">
-                <option value="" selected={true}>---</option>
+            <label htmlFor="note">Root Note: </label>
+            <select defaultValue={props.selectedInput.note} onChange={props.onSelect} id="note" name="note">
+                <option value="" defaultValue={true}>---</option>
                 <option value="C">(C,B#)</option>
                 <option value="C#">(C#,Db)</option>
                 <option value="D">(D)</option>
@@ -37,9 +37,9 @@ const UserInput = (props) =>
                 <option value="B">(B,Cb)</option>
             </select>
 
-            <label for="scale">Scale: </label>
+            <label htmlFor="scale">Scale: </label>
             <select value={props.selectedInput.scale} onChange={props.onSelect} id="scale" name="scale">
-                <option value="" selected={true}>---</option>
+                <option value="" defaultValue={true}>---</option>
                 <option value="ion">Ionian</option>
                 <option value="dor">Dorian</option>
                 <option value="phr">Phrygian</option>
@@ -55,9 +55,9 @@ const UserInput = (props) =>
                 <option value="dim">Diminished</option>                
             </select>
 
-            <label for="starting-string">Starting String: </label>
+            <label htmlFor="starting-string">Starting String: </label>
             <select value={props.selectedInput.stringIndex} onChange={props.onSelect} id="starting-string" name="starting-string">
-                <option value="" selected={true}>---</option>
+                <option value="" defaultValue={true}>---</option>
                 <option value="0">E(0)</option>
                 <option value="1">A(1)</option>
                 <option value="2">D(2)</option>
@@ -66,12 +66,12 @@ const UserInput = (props) =>
                 <option value="5">e(5)</option>
             </select>
 
-            <label for="starting-octave">Starting Octave: </label>
+            <label htmlFor="starting-octave">Starting Octave: </label>
             <select value={props.selectedInput.octave} onChange={props.onSelect} id="starting-octave" name="starting-octave">
                 { ( props.selectedInput.stringIndex === "0" || 
                     props.selectedInput.stringIndex === "1" ) &&
                     <>
-                        <option value="---" selected={true}>---</option>
+                        <option value="---" defaultValue={true}>---</option>
                         <option value="2">2</option>
                         <option value="3">3</option>
                     </>
@@ -83,7 +83,7 @@ const UserInput = (props) =>
                     props.selectedInput.stringIndex === "4" ||
                     props.selectedInput.stringIndex === "5" ) &&
                     <>
-                        <option value="---" selected={true}>---</option>
+                        <option value="---" defaultValue={true}>---</option>
                         <option value="3">3</option>
                         <option value="4">4</option>
                         <option value="5">5</option>
@@ -91,14 +91,14 @@ const UserInput = (props) =>
                 }
 
                 { props.selectedInput.stringIndex === "---" &&
-                    <option value="---" selected={true}>---</option>
+                    <option value="---" defaultValue={true}>---</option>
                 }
 
             </select>
 
-            <label for="fret-note">Fret or Note: </label>
+            <label htmlFor="fret-note">Fret or Note: </label>
             <select value={props.selectedInput.fretOrNote} onChange={props.onSelect} id="fret-note" name="fret-note">
-                <option value="---" selected={true}>---</option>
+                <option value="---" defaultValue={true}>---</option>
                 <option value="number">Fret</option>
                 <option value="note">Note</option>
             </select>

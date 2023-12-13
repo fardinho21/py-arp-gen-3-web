@@ -4,12 +4,13 @@ const Modal = (props) =>
 {
     const [exitButtonDisabled, toggleExitButtonDisabled] = useState(true);
     
-    var exitButtonDisabledTimeout = setTimeout(() => {toggleExitButtonDisabled(false)}, 5000)
+    var exitButtonDisabledTimeout = setTimeout(() => 
+    {
+        toggleExitButtonDisabled(false)
+    }, 5000)
 
     const onExitClick = (event) =>
     {
-        // event.preventDefault()
-        // event.stopPropagation()
         clearTimeout(exitButtonDisabledTimeout)
         props.onModalExitButtonClick()
     }
