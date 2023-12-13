@@ -145,6 +145,12 @@ class App extends Component
           <div className='output'>
             <ArpeggioOutput arpeggio={this.state.arpeggio}/>
           </div>
+
+          <div className="advertiser-space-app">
+            <div className="advertiser-space-app-contents">
+              ad goes here
+            </div>
+          </div>
         </div>
   
       </div>

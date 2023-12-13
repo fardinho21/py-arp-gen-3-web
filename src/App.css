@@ -60,3 +60,25 @@ option
 {
   text-align: center;
 }
+
+.advertiser-space-app
+{
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  border:solid 5px aqua;
+  height: 50vh;
+  width: 80%;
+  margin: auto;
+  margin-top: 5%;
+  color:white;
+  background: black;
+  border-radius: 10px;
+
+}
+
+.advertiser-space-app-contents
+{
+  margin: auto;
+
+}
