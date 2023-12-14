@@ -1,4 +1,4 @@
-const port = parseInt(process.env.PORT) || 8080;
+const port = 8080;
 
 // PLACEHOLDER
 const submitUserInput = (userInput) =>
