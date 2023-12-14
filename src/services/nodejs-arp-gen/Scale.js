@@ -1,7 +1,7 @@
 import util from "util"
-import MusicObject from "./MusicObject.js"
+import Ms110BBkkt from "./Ms110BBkkt.js"
 
-class Scale extends MusicObject
+class Scale extends Ms110BBkkt
 {
 
     scaleFormulas = {"ion": "wwhwwwh","dor": "whwwwhw","phr": "hwwwhww","lyd": "wwwhwwh","myx": "wwhwwhw","aeo": "whwwhww","loc": "hwwhwww","mel": "whwwwwh","har": "whwwh(wh)h","aug": "(wh)h(wh)h(wh)h","alt": "hwhwwww","wht": "wwwwww","dim": "hwhwhwhw"}
@@ -9,32 +9,32 @@ class Scale extends MusicObject
     constructor(root=["C"], scale="ion")
     {
         super()
-        this.setRoot(root)
-        this.setNotes([])
-        this.generateScale(scale)
+        this.sR(root)
+        this.sN([])
+        this.gSL(scale)
     }
 
     [util.inspect.custom]()
     {
-        return this.getNotes()
+        return this.gN()
     }
 
-    findScaleDegree(note)
+    fSD(note)
     {
         try
         {
-            for (var i = 0; i<this.getNotes().length;i++)
+            for (var i = 0; i<this.gN().length;i++)
             {
-                if (this.getNotes()[i][0] == note[0])
+                if (this.gN()[i][0] == note[0])
                 {
                     return i;
                 }
             }
             return -1;
         }
-        catch (error)
+        catch (E)
         {
-            console.log(error)
+            console.log(E)
             return -1;
         }
     }
@@ -43,23 +43,23 @@ class Scale extends MusicObject
     {
         try
         {
-            return this.getNotes()[scaleDegree % this.getNotes().length]
+            return this.gN()[scaleDegree % this.gN().length]
         }
-        catch (error)
+        catch (E)
         {
-            console.log(error)
+            console.log(E)
             return undefined
         }
     }
 
-    generateScale(scale)
+    gSL(scale)
     {
         try
         {
             var pattern = this.scaleFormulas[scale]
             var xSteps = 0
             var grouped = false
-            var currentNote = this.getRoot()
+            var currentNote = this.gR()
             for (var e of pattern)
             {
                 switch (e) {
@@ -81,32 +81,32 @@ class Scale extends MusicObject
 
                 if (!grouped)
                 {
-                    var noteXStepsAway = this.xStepsFromNote(currentNote, xSteps)
-                    this.addNote(noteXStepsAway)
+                    var noteXStepsAway = this.xSFN(currentNote, xSteps)
+                    this.aN(noteXStepsAway)
                     currentNote = noteXStepsAway
                     xSteps=0
                 }
             }
 
-            this.adjustScale()
+            this.adjSc()
         }
-        catch (error)
+        catch (E)
         {
-            console.log(error)
+            console.log(E)
         }
     }
 
-    generateArpeggioForNote(note) 
+    gAFN(note) 
     {
-        if (!this.getRoot().length)
+        if (!this.gR().length)
             return "Scale::Error: root is not set."
-        if (!this.getNotes().length)
+        if (!this.gN().length)
             return "Scale::Error: Scale is not generated."
 
         try 
         {
             var arp = []
-            var scaleDegreeRoot = this.findScaleDegree(note)
+            var scaleDegreeRoot = this.fSD(note)
             var incrementer = 0
             while (arp.length < 4) 
             {
@@ -116,9 +116,9 @@ class Scale extends MusicObject
             }
             return arp;
         }
-        catch (error) 
+        catch (E) 
         {
-            console.log(error)
+            console.log(E)
             return -1;
         }
     }

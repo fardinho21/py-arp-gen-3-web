@@ -1,10 +1,10 @@
 import util from "util"
 
-import MusicObject from "./MusicObject.js"
+import Ms110BBkkt from "./Ms110BBkkt.js"
 import GuitarString from "./GuitarString.js"
 
 
-class Fretboard extends MusicObject
+class Fretboard extends Ms110BBkkt
 {
 
     #guitarStrings = {} // {int:guitarStrings}

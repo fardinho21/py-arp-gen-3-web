@@ -1,9 +1,9 @@
 import util from "util"
-import MusicObject from "./MusicObject.js"
+import Ms110BBkkt from "./Ms110BBkkt.js"
 import Scale from  "./Scale.js"
 import Fretboard from './Fretboard.js'
 
-class ArpeggioGenerator extends MusicObject
+class ArpeggioGenerator extends Ms110BBkkt
 {
 
     #previousString = null
@@ -29,7 +29,7 @@ class ArpeggioGenerator extends MusicObject
         super();
 
         this.#fretboard = new Fretboard(22, tuning, numberOrNote)
-        this.setRoot(root)
+        this.sR(root)
         this.setScale(scale)
         this.setPreviousNote(root)
         this.setCurrentOctave(octave)
@@ -38,7 +38,7 @@ class ArpeggioGenerator extends MusicObject
         //set axis
         this.setCurrentString(stringIndex)
         this.setPreviousString(null)
-        this.setNotes([])
+        this.sN([])
         
     }
 
@@ -49,7 +49,7 @@ class ArpeggioGenerator extends MusicObject
 
     setScale(scale)
     {
-        this.#scale = new Scale(this.getRoot(), scale)
+        this.#scale = new Scale(this.gR(), scale)
     }
 
     getScale()
@@ -106,14 +106,14 @@ class ArpeggioGenerator extends MusicObject
 
     arpeggiateScale()
     {
-        this.#patternRootNote = this.#scale.getNotes()[0]
+        this.#patternRootNote = this.#scale.gN()[0]
         this.#patternRootStringIndex = this.#currentString.getStringIndex()
         this.#patternRootFretIndex = this.#fretboard.getGuitarStringFromIndex(this.#patternRootStringIndex).fretIndexAndOctaveFromNote(this.#patternRootNote)[1]
         this.#patternRootOctave = this.#fretboard.getGuitarStringFromIndex(this.#patternRootStringIndex).noteOctaveFromFretIndex(this.#patternRootFretIndex)
 
-        for (const [scaleDegree, scaleNote] of Object.entries(this.#scale.getNotes()))
+        for (const [scaleDegree, scaleNote] of Object.entries(this.#scale.gN()))
         {// generate an 4 note arpeggio for the current scaleNote
-            var fourNoteArpeggio = this.#scale.generateArpeggioForNote(scaleNote)
+            var fourNoteArpeggio = this.#scale.gAFN(scaleNote)
             var arpStartStringIndex = this.#currentString.getStringIndex()
             var didWePopAndCursorPosition = []
 

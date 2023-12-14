@@ -1,9 +1,9 @@
 import util from "util"
 
-import MusicObject from "./MusicObject.js"
-import notesDataBase from "./Note.js"
+import Ms110BBkkt from "./Ms110BBkkt.js"
+import n7c1135 from "./n7c1135.js"
 
-class GuitarString extends MusicObject
+class GuitarString extends Ms110BBkkt
 {
     #octaveRange = {}
     #fretboardText = []
@@ -18,7 +18,7 @@ class GuitarString extends MusicObject
         this.#frets = frets;
         this.#stringIndex = stringIndex;
         this.#numberOrNote = numberOrNote;
-        this.setRoot(root);
+        this.sR(root);
         this.setOctaveRange(octaveRange)
         this.#fretboardText = "-.".repeat(frets*2).split(".")
         this.#fretboardText.pop();
@@ -27,7 +27,7 @@ class GuitarString extends MusicObject
     
     toString()
     {
-        return `${this.getRoot()}(${this.#stringIndex})|${this.#fretboardText.join("")} ${JSON.stringify(this.#octaveRange)}`
+        return `${this.gR()}(${this.#stringIndex})|${this.#fretboardText.join("")} ${JSON.stringify(this.#octaveRange)}`
     }
 
     [util.inspect.custom]()
@@ -37,13 +37,13 @@ class GuitarString extends MusicObject
 
     generateNotes()
     {
-        var start = this.findChromaticIndex(this.getRoot())
+        var start = this.fCI(this.gR())
         var notesSubset = []
         for (var i = start; i <= start+this.#frets; i++)
         {
-            notesSubset.push(notesDataBase[i % notesDataBase.length])
+            notesSubset.push(n7c1135[i % n7c1135.length])
         }
-        this.setNotes(notesSubset)
+        this.sN(notesSubset)
     }
 
     getLengthOfFretboardText()
@@ -66,7 +66,7 @@ class GuitarString extends MusicObject
         try
         {
             var octaveStartingFretIndex = 0
-            var halfStepsToNextOctave = this.getHalfStepsToNextOctaveOfC(this.getRoot())
+            var halfStepsToNextOctave = this.gHSTNOOC(this.gR())
 
             for (var octave of octRange)
             {
@@ -88,9 +88,9 @@ class GuitarString extends MusicObject
                 
             }
         }
-        catch (error)
+        catch (E)
         {
-            console.log(error)
+            console.log(E)
         }
     }
 
@@ -120,9 +120,9 @@ class GuitarString extends MusicObject
                 }
             }
         }
-        catch (error)
+        catch (E)
         {   
-            console.log(error)
+            console.log(E)
             return [0,-1]
         }
     }
@@ -132,19 +132,19 @@ class GuitarString extends MusicObject
         try {
             fretRangeForOctave = this.#octaveRange[octave]
         }
-        catch (error) {
-            console.log(error)
+        catch (E) {
+            console.log(E)
             return -1;
         }
 
 
         for (var i in fretRangeForOctave) {
             try {
-                if (this.getNotes()[i].indexOf(note[0]) != -1) {
+                if (this.gN()[i].indexOf(note[0]) != -1) {
                     return i;
                 }
             }
-            catch (error) {
+            catch (E) {
                 continue
             }
         }
@@ -159,13 +159,13 @@ class GuitarString extends MusicObject
             {
                 if( octaveFretRange.indexOf(fretIndex) != -1)
                 {
-                    return [this.getNotes()[fretIndex], octave]
+                    return [this.gN()[fretIndex], octave]
                 }
             }
         }
-        catch (error)
+        catch (E)
         {
-            console.log(error)
+            console.log(E)
             return [0,-1]
         }
     }
