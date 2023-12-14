@@ -1,6 +1,7 @@
-const util = require("util")
-const {MusicObject} = require("./MusicObject.js")
-const { notesDataBase } = require("./Note.js")
+import util from "util"
+
+import MusicObject from "./MusicObject.js"
+import notesDataBase from "./Note.js"
 
 class GuitarString extends MusicObject
 {
@@ -211,4 +212,4 @@ class GuitarString extends MusicObject
     }
 }
 
-module.exports = {GuitarString}
+export default GuitarString

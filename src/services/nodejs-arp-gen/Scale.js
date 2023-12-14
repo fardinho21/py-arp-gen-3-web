@@ -1,5 +1,5 @@
-const util = require('util')
-const {MusicObject} = require("./MusicObject.js")
+import util from "util"
+import MusicObject from "./MusicObject.js"
 
 class Scale extends MusicObject
 {
@@ -126,4 +126,4 @@ class Scale extends MusicObject
 
 
 
-module.exports = {Scale}
+export default Scale;

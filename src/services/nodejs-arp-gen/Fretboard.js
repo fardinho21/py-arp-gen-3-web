@@ -1,6 +1,7 @@
-const util = require("util")
-const {MusicObject} = require("./MusicObject.js")
-const {GuitarString} = require("./GuitarString.js")
+import util from "util"
+
+import MusicObject from "./MusicObject.js"
+import GuitarString from "./GuitarString.js"
 
 
 class Fretboard extends MusicObject
@@ -131,4 +132,4 @@ class Fretboard extends MusicObject
     }
 }
 
-module.exports = {Fretboard}
+export default Fretboard

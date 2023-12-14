@@ -1,5 +1,6 @@
-const util = require('util')
-const {notesDataBase} = require('./Note.js')
+import util from "util"
+import notesDataBase from "./Note.js"
+
 class MusicObject
 {
     #notes=[]
@@ -136,4 +137,4 @@ class MusicObject
     }
 }
 
-module.exports = {MusicObject}
+export default MusicObject;

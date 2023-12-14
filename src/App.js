@@ -3,7 +3,7 @@ import { Component } from 'react';
 import UserInput from './components/UserInput';
 import ArpeggioOutput from './components/ArpeggioOutput';
 import Modal from './components/Modal';
-import {ArpeggioGenerator} from "./services/nodejs-arp-gen/ArpeggioGenerator"
+import ArpeggioGenerator from "./services/nodejs-arp-gen/ArpeggioGenerator.js"
 
 class App extends Component 
 {
@@ -103,21 +103,19 @@ class App extends Component
     var arpGen = new ArpeggioGenerator(note, scale, startingString, startingOctave, "ASCENDING", "HORIZONTAL", 6, "EADGBE", fretOrNote)
 
     var arpGenPromise = new Promise((resolve, reject) => {
-      arpGen.arpeggiateScale()
+      resolve(arpGen.arpeggiateScale())
     })
     arpGenPromise
-    .then(response => 
+    .then(result => 
     {
-      response.json()
-        .then(result => {
-          var temparp = []
-          var temp = result["result"].split("\n")
-          for (var e in temp) {
-            var esplit = temp[e].split(" {")
-            temparp.push(esplit[0])
-          }
-          this.setArpeggioObject(temparp)
-        })
+      var temparp = []
+      var temp = result.split("\n")
+      for (var e in temp) {
+        var esplit = temp[e].split(" {")
+        temparp.push(esplit[0])
+      }
+      this.setArpeggioObject(temparp)
+
     })
   }
 

@@ -1,7 +1,7 @@
-const util = require('util')
-const {MusicObject} = require("./MusicObject.js")
-const {Scale} = require("./Scale.js")
-const { Fretboard } = require('./Fretboard.js')
+import util from "util"
+import MusicObject from "./MusicObject.js"
+import Scale from  "./Scale.js"
+import Fretboard from './Fretboard.js'
 
 class ArpeggioGenerator extends MusicObject
 {
@@ -211,4 +211,4 @@ class ArpeggioGenerator extends MusicObject
     }
 }
 
-module.exports = {ArpeggioGenerator}
+export default ArpeggioGenerator
