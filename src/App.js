@@ -3,7 +3,7 @@ import { Component } from 'react';
 import UserInput from './components/UserInput';
 import ArpeggioOutput from './components/ArpeggioOutput';
 import Modal from './components/Modal';
-import { BackendService } from './services/BackendService';
+import {ArpeggioGenerator} from "./services/nodejs-arp-gen/ArpeggioGenerator"
 
 class App extends Component 
 {
@@ -88,35 +88,37 @@ class App extends Component
       }
   }
 
-  onGenerate(event)
+  async onGenerate(event)
   {
       event.stopPropagation()
       event.preventDefault()
 
-      var userInputObject = 
-      {
-          note: document.getElementById("note").value,
-          scale: document.getElementById("scale").value,
-          startingString: document.getElementById("starting-string").value,
-          startingOctave: document.getElementById("starting-octave").value,
-          fretOrNote: document.getElementById("fret-note").value
-      }
-      BackendService.submitUserInput(userInputObject)
-      .then(response => 
-      {
-        response.json()
-        .then(result =>
-          {
-            var temparp=[]
-            var temp = result["result"].split("\n")
-            for (var e in temp)
-            {
-              var esplit = temp[e].split(" {")
-              temparp.push(esplit[0])
-            }
-            this.setArpeggioObject(temparp)
-          })
-      })
+
+          var note= document.getElementById("note").value
+          var scale= document.getElementById("scale").value
+          var startingString= document.getElementById("starting-string").value
+          var startingOctave= document.getElementById("starting-octave").value
+          var fretOrNote= document.getElementById("fret-note").value
+
+    var arpGen = new ArpeggioGenerator(note, scale, startingString, startingOctave, "ASCENDING", "HORIZONTAL", 6, "EADGBE", fretOrNote)
+
+    var arpGenPromise = new Promise((resolve, reject) => {
+      arpGen.arpeggiateScale()
+    })
+    arpGenPromise
+    .then(response => 
+    {
+      response.json()
+        .then(result => {
+          var temparp = []
+          var temp = result["result"].split("\n")
+          for (var e in temp) {
+            var esplit = temp[e].split(" {")
+            temparp.push(esplit[0])
+          }
+          this.setArpeggioObject(temparp)
+        })
+    })
   }
 
   render () 
