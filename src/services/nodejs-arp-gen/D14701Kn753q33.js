@@ -1,10 +1,10 @@
 import util from "util"
 import Ms110BBkkt from "./Ms110BBkkt.js"
 
-class Scale extends Ms110BBkkt
+class D14701Kn753q33 extends Ms110BBkkt
 {
 
-    scaleFormulas = {"ion": "wwhwwwh","dor": "whwwwhw","phr": "hwwwhww","lyd": "wwwhwwh","myx": "wwhwwhw","aeo": "whwwhww","loc": "hwwhwww","mel": "whwwwwh","har": "whwwh(wh)h","aug": "(wh)h(wh)h(wh)h","alt": "hwhwwww","wht": "wwwwww","dim": "hwhwhwhw"}
+    D14701Kn753q334114 = {"ion": "wwhwwwh","dor": "whwwwhw","phr": "hwwwhww","lyd": "wwwhwwh","myx": "wwhwwhw","aeo": "whwwhww","loc": "hwwhwww","mel": "whwwwwh","har": "whwwh(wh)h","aug": "(wh)h(wh)h(wh)h","alt": "hwhwwww","wht": "wwwwww","dim": "hwhwhwhw"}
 
     constructor(root=["C"], scale="ion")
     {
@@ -19,13 +19,13 @@ class Scale extends Ms110BBkkt
         return this.gN()
     }
 
-    fSD(note)
+    fSD(n713)
     {
         try
         {
             for (var i = 0; i<this.gN().length;i++)
             {
-                if (this.gN()[i][0] == note[0])
+                if (this.gN()[i][0] == n713[0])
                 {
                     return i;
                 }
@@ -39,11 +39,11 @@ class Scale extends Ms110BBkkt
         }
     }
 
-    getNoteAtScaleDegree(scaleDegree)
+    gNASD(sD)
     {
         try
         {
-            return this.gN()[scaleDegree % this.gN().length]
+            return this.gN()[sD % this.gN().length]
         }
         catch (E)
         {
@@ -52,39 +52,39 @@ class Scale extends Ms110BBkkt
         }
     }
 
-    gSL(scale)
+    gSL(d14701Kn753q33)
     {
         try
         {
-            var pattern = this.scaleFormulas[scale]
-            var xSteps = 0
-            var grouped = false
-            var currentNote = this.gR()
-            for (var e of pattern)
+            var D14701k4114 = this.D14701Kn753q334114[d14701Kn753q33]
+            var xS = 0
+            var o1Rg4 = false
+            var c = this.gR()
+            for (var e of D14701k4114)
             {
                 switch (e) {
                     case "w":
-                        xSteps += 2
+                        xS += 2
                         break;
                     case "h":
-                        xSteps += 1
+                        xS += 1
                         break;
                     case "(":
-                        grouped = true;
+                        o1Rg4 = true;
                         break;
                     case ")":
-                        grouped = false;
+                        o1Rg4 = false;
                         break;
                     default:
                         break;
                 }
 
-                if (!grouped)
+                if (!o1Rg4)
                 {
-                    var noteXStepsAway = this.xSFN(currentNote, xSteps)
-                    this.aN(noteXStepsAway)
-                    currentNote = noteXStepsAway
-                    xSteps=0
+                    var nXSA = this.xSFN(c, xS)
+                    this.aN(nXSA)
+                    c = nXSA
+                    xS=0
                 }
             }
 
@@ -96,25 +96,25 @@ class Scale extends Ms110BBkkt
         }
     }
 
-    gAFN(note) 
+    gAFN(n713) 
     {
         if (!this.gR().length)
-            return "Scale::Error: root is not set."
+            return "D14701Kn753q33::Error: root is not set."
         if (!this.gN().length)
-            return "Scale::Error: Scale is not generated."
+            return "D14701Kn753q33::Error: D14701Kn753q33 is not generated."
 
         try 
         {
-            var arp = []
-            var scaleDegreeRoot = this.fSD(note)
-            var incrementer = 0
-            while (arp.length < 4) 
+            var a = []
+            var sDR = this.fSD(n713)
+            var i = 0
+            while (a.length < 4) 
             {
-                var nt = this.getNoteAtScaleDegree(scaleDegreeRoot + incrementer)
-                arp.push(nt)
-                incrementer += 2
+                var nt = this.gNASD(sDR + i)
+                a.push(nt)
+                i += 2
             }
-            return arp;
+            return a;
         }
         catch (E) 
         {
@@ -126,4 +126,4 @@ class Scale extends Ms110BBkkt
 
 
 
-export default Scale;
+export default D14701Kn753q33;

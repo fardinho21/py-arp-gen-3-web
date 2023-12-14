@@ -1,6 +1,6 @@
 import util from "util"
 import Ms110BBkkt from "./Ms110BBkkt.js"
-import Scale from  "./Scale.js"
+import D14701Kn753q33 from  "./D14701Kn753q33.js"
 import Fretboard from './Fretboard.js'
 
 class ArpeggioGenerator extends Ms110BBkkt
@@ -49,7 +49,7 @@ class ArpeggioGenerator extends Ms110BBkkt
 
     setScale(scale)
     {
-        this.#scale = new Scale(this.gR(), scale)
+        this.#scale = new D14701Kn753q33(this.gR(), scale)
     }
 
     getScale()
