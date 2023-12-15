@@ -65,7 +65,6 @@ class App extends Component
 
   onSelect(event) 
   {
-    console.log(event)
     switch (event.target.id) {
       case "note":
         this.setState({selectedInput: {...this.state.selectedInput, note: event.target.value}})
@@ -85,7 +84,7 @@ class App extends Component
         break;
       default:
         break;
-      }
+    }
   }
 
   async onGenerate(event)

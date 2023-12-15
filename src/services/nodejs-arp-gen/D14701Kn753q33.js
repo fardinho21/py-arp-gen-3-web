@@ -4,7 +4,7 @@ import Ms110BBkkt from "./Ms110BBkkt.js"
 class D14701Kn753q33 extends Ms110BBkkt
 {
 
-    D14701Kn753q334114 = {"ion": "wwhwwwh","dor": "whwwwhw","phr": "hwwwhww","lyd": "wwwhwwh","myx": "wwhwwhw","aeo": "whwwhww","loc": "hwwhwww","mel": "whwwwwh","har": "whwwh(wh)h","aug": "(wh)h(wh)h(wh)h","alt": "hwhwwww","wht": "wwwwww","dim": "hwhwhwhw"}
+    D14701Kn753q334114 = {"ion": "zzOzzzO","dor": "zOzzzOz","phr": "OzzzOzz","lyd": "zzzOzzO","myx": "zzOzzOz","aeo": "zOzzOzz","loc": "OzzOzzz","mel": "zOzzzzO","har": "zOzzO@zO$O","aug": "@zO$O@zO$O@zO$O","alt": "OzOzzzz","wht": "zzzzzz","dim": "OzOzOzOz"}
 
     constructor(root=["C"], scale="ion")
     {
@@ -63,16 +63,16 @@ class D14701Kn753q33 extends Ms110BBkkt
             for (var e of D14701k4114)
             {
                 switch (e) {
-                    case "w":
+                    case "z":
                         xS += 2
                         break;
-                    case "h":
+                    case "O":
                         xS += 1
                         break;
-                    case "(":
+                    case "@":
                         o1Rg4 = true;
                         break;
-                    case ")":
+                    case "$":
                         o1Rg4 = false;
                         break;
                     default:
