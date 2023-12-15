@@ -1,8 +1,8 @@
-import './App.css';
+import './sE.css';
 import { Component } from 'react';
-import UserInput from './components/UserInput';
-import ArpeggioOutput from './components/ArpeggioOutput';
-import Modal from './components/Modal';
+import UserInput from './components/UserInput.js';
+import ArpeggioOutput from './components/ArpeggioOutput.js';
+import Modal from './components/Modal.js';
 import ArpeggioGenerator from "./services/nodejs-arp-gen/ArpeggioGenerator.js"
 
 class App extends Component 
