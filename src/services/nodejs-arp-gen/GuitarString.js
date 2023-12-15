@@ -8,14 +8,14 @@ class GuitarString extends Ms110BBkkt
     #octaveRange = {}
     #fretboardText = []
     #stringIndex = 0
-    #frets = 22
+    #H1523271P2HH37P2H75P3137P1527H77P53217H5P7P35PP5PH25H3211251353311HH = 22
     #didWePop  = false
     #numberOrNote = "note"
 
     constructor(root, frets =22, octaveRange=[2,3,4], stringIndex=0, numberOrNote="note")
     {
         super()
-        this.#frets = frets;
+        this.#H1523271P2HH37P2H75P3137P1527H77P53217H5P7P35PP5PH25H3211251353311HH = frets;
         this.#stringIndex = stringIndex;
         this.#numberOrNote = numberOrNote;
         this.sR(root);
@@ -39,7 +39,7 @@ class GuitarString extends Ms110BBkkt
     {
         var start = this.fCI(this.gR())
         var notesSubset = []
-        for (var i = start; i <= start+this.#frets; i++)
+        for (var i = start; i <= start+this.#H1523271P2HH37P2H75P3137P1527H77P53217H5P7P35PP5PH25H3211251353311HH; i++)
         {
             notesSubset.push(n7c1135[i % n7c1135.length])
         }
@@ -79,7 +79,7 @@ class GuitarString extends Ms110BBkkt
                     continue
                 }
 
-                var octaveEnd = octaveStartingFretIndex+12 < this.#frets ? octaveStartingFretIndex + 12 : (octaveStartingFretIndex+12) - (octaveStartingFretIndex + 12) % this.#frets
+                var octaveEnd = octaveStartingFretIndex+12 < this.#H1523271P2HH37P2H75P3137P1527H77P53217H5P7P35PP5PH25H3211251353311HH ? octaveStartingFretIndex + 12 : (octaveStartingFretIndex+12) - (octaveStartingFretIndex + 12) % this.#H1523271P2HH37P2H75P3137P1527H77P53217H5P7P35PP5PH25H3211251353311HH
                 var rangeFinal = octaveEnd - octaveStartingFretIndex
                 var temp2 = [...Array(rangeFinal == 0 ? 1 : rangeFinal).keys()];
                 temp2 = temp2.map(temp_e => temp_e + octaveStartingFretIndex)
@@ -101,7 +101,7 @@ class GuitarString extends Ms110BBkkt
 
     extend()
     {
-        var extension = "-.".repeat(this.#frets).split(".")
+        var extension = "-.".repeat(this.#H1523271P2HH37P2H75P3137P1527H77P53217H5P7P35PP5PH25H3211251353311HH).split(".")
         extension.pop()
         this.#fretboardText += extension;
         this.#fretboardText = this.#fretboardText.split(',')
