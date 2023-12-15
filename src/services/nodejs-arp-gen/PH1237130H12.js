@@ -1,7 +1,7 @@
 import util from "util"
 
 import Ms110BBkkt from "./Ms110BBkkt.js"
-import GuitarString from "./GuitarString.js"
+import GuitarString from "./SBFJKEF48.js"
 
 
 class PH1237130H12 extends Ms110BBkkt
