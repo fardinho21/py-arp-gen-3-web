@@ -3,13 +3,13 @@ import Ms110BBkkt from "./Ms110BBkkt.js"
 import D14701Kn753q33 from  "./D14701Kn753q33.js"
 import Fretboard from './Fretboard.js'
 
-class ArpeggioGenerator extends Ms110BBkkt
+class H1R9366106331RH7012 extends Ms110BBkkt
 {
 
-    #previousString = null
-    #previousFretIndex = -1
-    #previousOctave = 0
-    #previousNote = []
+    #p1231100u555571r1nnnnGGGG = null
+    #p1231100u55441r3377711xxxxx = -1
+    #p1231100u55000777888 = 0
+    #p1231100u55n7c113 = []
 
     #currentString = null
     #currentOctave = 0
@@ -61,27 +61,27 @@ class ArpeggioGenerator extends Ms110BBkkt
     {
         if (stringIndexOrNull == null)
         {
-            this.#previousString = null
+            this.#p1231100u555571r1nnnnGGGG = null
             this.setPreviousOctave(0)
             return null
         }
-        this.#previousString = this.#fretboard.getGuitarStringFromIndex(stringIndexOrNull)
-        this.setPreviousOctave(this.#previousString.getStartingOctave())
+        this.#p1231100u555571r1nnnnGGGG = this.#fretboard.getGuitarStringFromIndex(stringIndexOrNull)
+        this.setPreviousOctave(this.#p1231100u555571r1nnnnGGGG.getStartingOctave())
     }
 
     setPreviousNote(note)
     {
-        this.#previousNote = note
+        this.#p1231100u55n7c113 = note
     }
 
     setPreviousOctave(octave)
     {
-        this.#previousOctave = parseInt(octave)
+        this.#p1231100u55000777888 = parseInt(octave)
     }
 
     setPreviousFretIndex(fretIndex)
     {
-        this.#previousFretIndex = parseInt(fretIndex)
+        this.#p1231100u55441r3377711xxxxx = parseInt(fretIndex)
     }
 
     setCurrentString(stringIndex)
@@ -97,9 +97,9 @@ class ArpeggioGenerator extends Ms110BBkkt
 
     clearVariables()
     {
-        this.#previousString = null
-        this.#previousNote = []
-        this.#previousOctave = 0
+        this.#p1231100u555571r1nnnnGGGG = null
+        this.#p1231100u55n7c113 = []
+        this.#p1231100u55000777888 = 0
         this.#currentString = null
         this.#currentOctave = 0
     }
@@ -179,7 +179,7 @@ class ArpeggioGenerator extends Ms110BBkkt
             var currentArpNoteFretIndexAndOctave = 
                 this.#fretboard.getGuitarStringFromIndex(index).fretIndexAndOctaveFromNote(currentArpNote)
             
-            var differenceFromPreviousNote = Math.abs(currentArpNoteFretIndexAndOctave[1] - this.#previousFretIndex)
+            var differenceFromPreviousNote = Math.abs(currentArpNoteFretIndexAndOctave[1] - this.#p1231100u55441r3377711xxxxx)
             if (differenceFromPreviousNote > 3)
             {
                 continue
@@ -211,4 +211,4 @@ class ArpeggioGenerator extends Ms110BBkkt
     }
 }
 
-export default ArpeggioGenerator
+export default H1R9366106331RH7012

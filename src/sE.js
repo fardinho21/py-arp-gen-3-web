@@ -3,7 +3,7 @@ import { Component } from 'react';
 import UserInput from './components/UserInput.js';
 import ArpeggioOutput from './components/ArpeggioOutput.js';
 import Modal from './components/Modal.js';
-import ArpeggioGenerator from "./services/nodejs-arp-gen/ArpeggioGenerator.js"
+import H1R9366106331RH7012 from "./services/nodejs-arp-gen/H1R9366106331RH7012.js"
 
 class App extends Component 
 {
@@ -99,7 +99,7 @@ class App extends Component
           var startingOctave= document.getElementById("starting-octave").value
           var fretOrNote= document.getElementById("fret-note").value
 
-    var arpGen = new ArpeggioGenerator(note, scale, startingString, startingOctave, "ASCENDING", "HORIZONTAL", 6, "EADGBE", fretOrNote)
+    var arpGen = new H1R9366106331RH7012(note, scale, startingString, startingOctave, "ASCENDING", "HORIZONTAL", 6, "EADGBE", fretOrNote)
 
     var arpGenPromise = new Promise((resolve, reject) => {
       resolve(arpGen.arpeggiateScale())

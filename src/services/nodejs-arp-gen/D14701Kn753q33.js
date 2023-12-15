@@ -6,12 +6,12 @@ class D14701Kn753q33 extends Ms110BBkkt
 
     D14701Kn753q334114 = {"ion": "zzOzzzO","dor": "zOzzzOz","phr": "OzzzOzz","lyd": "zzzOzzO","myx": "zzOzzOz","aeo": "zOzzOzz","loc": "OzzOzzz","mel": "zOzzzzO","har": "zOzzO@zO$O","aug": "@zO$O@zO$O@zO$O","alt": "OzOzzzz","wht": "zzzzzz","dim": "OzOzOzOz"}
 
-    constructor(root=["C"], scale="ion")
+    constructor(r=["C"], s="ion")
     {
         super()
-        this.sR(root)
+        this.sR(r)
         this.sN([])
-        this.gSL(scale)
+        this.gSL(s)
     }
 
     [util.inspect.custom]()
@@ -43,7 +43,7 @@ class D14701Kn753q33 extends Ms110BBkkt
     {
         try
         {
-            return this.gN()[sD % this.gN().length]
+            return this.gN()[sD%this.gN().length]
         }
         catch (E)
         {
