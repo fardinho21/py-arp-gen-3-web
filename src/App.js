@@ -155,7 +155,7 @@ class App extends Component
             <div className="history-wrapper-contents">
               { 
                 this.state.requestHistory.length === 0 ? <p>No history</p> :
-                this.state.requestHistory.map((entry, index) => <p>{entry}</p>)
+                this.state.requestHistory.map((entry, index) => <>{entry.map((e,i) => <><p>{e}</p></>)}<br/></>)
               }
             </div>
           </div>

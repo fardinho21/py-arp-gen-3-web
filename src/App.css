@@ -70,5 +70,6 @@ option
 {
   margin:auto;
   width: fit-content;
-  text-wrap: wrap;
+  overflow-x: hidden;
+  text-align: left;
 }
