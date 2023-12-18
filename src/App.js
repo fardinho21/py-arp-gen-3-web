@@ -18,15 +18,16 @@ class App extends Component
       displayModal: false,
       modalDisplayInterval: this.setModalDisplayInterval(),
       arpeggio: [],
+      requestHistory: []
     }
 
-    this.displayModal = this.displayModal.bind(this)
-    this.setArpeggioObject = this.setArpeggioObject.bind(this)
-    this.setModalDisplayInterval = this.setModalDisplayInterval.bind(this)
-    this.toggleGenerateButton = this.toggleGenerateButton.bind(this)
-    this.onModalExitButtonClick = this.onModalExitButtonClick.bind(this)
-    this.onSelect = this.onSelect.bind(this)
-    this.onGenerate = this.onGenerate.bind(this)
+    this.displayModal = this.displayModal.bind(this);
+    this.setArpeggioObject = this.setArpeggioObject.bind(this);
+    this.setModalDisplayInterval = this.setModalDisplayInterval.bind(this);
+    this.toggleGenerateButton = this.toggleGenerateButton.bind(this);
+    this.onModalExitButtonClick = this.onModalExitButtonClick.bind(this);
+    this.onSelect = this.onSelect.bind(this);
+    this.onGenerate = this.onGenerate.bind(this);
   }
 
   componentWillUnmount()
@@ -42,6 +43,10 @@ class App extends Component
   setArpeggioObject(arpeggioObject)
   {
     this.setState({arpeggio: arpeggioObject})
+    var l = this.state.requestHistory
+    l.push(arpeggioObject)
+    this.setState({requestHistory: l})
+    console.log(this.state)
   }
 
   setModalDisplayInterval()
@@ -146,11 +151,14 @@ class App extends Component
             <ArpeggioOutput arpeggio={this.state.arpeggio}/>
           </div>
 
-          {/* <div className="advertiser-space-app">
-            <div className="advertiser-space-app-contents">
-              ad goes here
+          <div className="history-wrapper">
+            <div className="history-wrapper-contents">
+              { 
+                this.state.requestHistory.length === 0 ? <p>No history</p> :
+                this.state.requestHistory.map((entry, index) => <p>{entry}</p>)
+              }
             </div>
-          </div> */}
+          </div>
         </div>
   
       </div>

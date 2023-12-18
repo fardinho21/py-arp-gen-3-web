@@ -61,24 +61,14 @@ option
   text-align: center;
 }
 
-.advertiser-space-app
+.history-wrapper
 {
-  display: flex;
-  flex-direction: column;
-  margin: auto;
-  border:solid 5px aqua;
-  height: 50vh;
-  width: 80%;
-  margin: auto;
-  margin-top: 5%;
-  color:white;
-  background: black;
-  border-radius: 10px;
-
+  border: 5px solid red;
 }
 
-.advertiser-space-app-contents
+.history-wrapper-contents
 {
-  margin: auto;
-
+  margin:auto;
+  width: fit-content;
+  text-wrap: wrap;
 }
