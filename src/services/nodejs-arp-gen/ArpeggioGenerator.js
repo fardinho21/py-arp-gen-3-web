@@ -34,8 +34,6 @@ class ArpeggioGenerator extends MusicObject
         this.setPreviousNote(root)
         this.setCurrentOctave(octave)
         this.setPreviousOctave(0)
-        //set direction
-        //set axis
         this.setCurrentString(stringIndex)
         this.setPreviousString(null)
         this.setNotes([])
@@ -112,13 +110,13 @@ class ArpeggioGenerator extends MusicObject
         this.#patternRootOctave = this.#fretboard.getGuitarStringFromIndex(this.#patternRootStringIndex).noteOctaveFromFretIndex(this.#patternRootFretIndex)
 
         for (const [scaleDegree, scaleNote] of Object.entries(this.#scale.getNotes()))
-        {// generate an 4 note arpeggio for the current scaleNote
+        {/* generate an 4 note arpeggio for the current scaleNote*/
             var fourNoteArpeggio = this.#scale.generateArpeggioForNote(scaleNote)
             var arpStartStringIndex = this.#currentString.getStringIndex()
             var didWePopAndCursorPosition = []
 
             for (const [arpNoteIndex, arpNote] of Object.entries(fourNoteArpeggio))
-            {// determine where to place the arpNote
+            { /*determine where to place the arpNote*/
                 if (this.#fretboard.isEmpty())
                 {
                     didWePopAndCursorPosition = this.#currentString.noteOctaveToFretRepresentation(arpNote, this.#currentOctave, this.#fretboard.getCursor())

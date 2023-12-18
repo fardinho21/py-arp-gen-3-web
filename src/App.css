@@ -28,10 +28,19 @@
   text-align: center;
 }
 
+.header
+{
+  display: flex;
+  margin: 0;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
 h2
 {
   font-family: pastorOfMuppets;
-  color:goldenrod;
+  color: goldenrod;
   text-shadow: 
     -4px -4px 0 #000,
     4px -4px 0 #000,
@@ -40,6 +49,21 @@ h2
   text-align: center;
   font-size: 100px;
   font-weight: 100;
+}
+
+h4
+{
+  font-family: pastorOfMuppets;
+
+  font-size: 50px;
+  color:black;
+  text-shadow: 
+  -2px -2px 0 goldenrod,
+  2px -2px 0 goldenrod,
+  -2px 2px 0 goldenrod,
+  2px 2px 0 goldenrod;
+  font-weight: 100;
+
 }
 
 label
@@ -64,6 +88,10 @@ option
 .history-wrapper
 {
   border: 5px solid red;
+  display: flex;
+  flex-direction: column;
+  margin-top: 2rem;
+  height: 100%;
 }
 
 .history-wrapper-contents
@@ -72,4 +100,21 @@ option
   width: fit-content;
   overflow-x: hidden;
   text-align: left;
+}
+
+@media (max-width: 700px)
+{
+ .header > *
+ {
+  font-size: 50px;
+ }
+}
+
+@media (max-width: 425px)
+{
+ .header > *
+ {
+  font-size: 25px;
+
+ }
 }

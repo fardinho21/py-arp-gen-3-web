@@ -70,8 +70,8 @@ class App extends Component
 
   onSelect(event) 
   {
-    console.log(event)
-    switch (event.target.id) {
+    switch (event.target.id) 
+    {
       case "note":
         this.setState({selectedInput: {...this.state.selectedInput, note: event.target.value}})
         break;
@@ -90,22 +90,20 @@ class App extends Component
         break;
       default:
         break;
-      }
+    }
   }
 
   async onGenerate(event)
   {
-      event.stopPropagation()
-      event.preventDefault()
+      event.stopPropagation();
+      event.preventDefault();
+      var note= document.getElementById("note").value;
+      var scale= document.getElementById("scale").value;
+      var startingString= document.getElementById("starting-string").value;
+      var startingOctave= document.getElementById("starting-octave").value;
+      var fretOrNote= document.getElementById("fret-note").value;
 
-
-          var note= document.getElementById("note").value
-          var scale= document.getElementById("scale").value
-          var startingString= document.getElementById("starting-string").value
-          var startingOctave= document.getElementById("starting-octave").value
-          var fretOrNote= document.getElementById("fret-note").value
-
-    var arpGen = new ArpeggioGenerator(note, scale, startingString, startingOctave, "ASCENDING", "HORIZONTAL", 6, "EADGBE", fretOrNote)
+    var arpGen = new ArpeggioGenerator(note, scale, startingString, startingOctave, "ASCENDING", "HORIZONTAL", 6, "EADGBE", fretOrNote);
 
     var arpGenPromise = new Promise((resolve, reject) => {
       resolve(arpGen.arpeggiateScale())
@@ -135,9 +133,10 @@ class App extends Component
           </div>
           
         } */}
-        <h2>
-          Arpeggio tab generato&#205;
-        </h2>
+
+        <div className='header'>
+          <h2>Arpeggio </h2> <h4>tab</h4> <h2>generato&#205;</h2>
+        </div>
   
         <div className='content'>
           <div className='input'>
@@ -155,7 +154,9 @@ class App extends Component
             <div className="history-wrapper-contents">
               { 
                 this.state.requestHistory.length === 0 ? <p>No history</p> :
-                this.state.requestHistory.map((entry, index) => <>{entry.map((e,i) => <><p>{e}</p></>)}<br/></>)
+                this.state.requestHistory.map((entry, index) => 
+                  <>{entry.map((e,i) => 
+                    <><p>{e}</p></>)}<br/></>)
               }
             </div>
           </div>

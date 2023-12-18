@@ -157,7 +157,7 @@ class GuitarString extends MusicObject
         {
             for (const [octave, octaveFretRange] of Object.entries(this.#octaveRange))
             {
-                if( octaveFretRange.indexOf(fretIndex) != -1)
+                if( octaveFretRange.indexOf(parseInt(fretIndex)) != -1)
                 {
                     return [this.getNotes()[fretIndex], octave]
                 }
@@ -187,7 +187,9 @@ class GuitarString extends MusicObject
             }
             else if (this.#numberOrNote == "note")
             {
-                fretIndexAsString=this.noteOctaveFromFretIndex(fretIndex)[0][0]
+                var v = this.noteOctaveFromFretIndex(fretIndex);
+                console.log(v)
+                fretIndexAsString=v[0][0]
             }
 
             if (fretIndexAsString >= 10)
