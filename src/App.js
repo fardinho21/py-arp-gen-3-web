@@ -123,13 +123,13 @@ class App extends Component
   {
     return (
       <div className="App">
-        {this.state.displayModal && 
+        {/* {this.state.displayModal && 
           
           <div className='modal-wrapper'>
             <Modal onModalExitButtonClick={this.onModalExitButtonClick}/>
           </div>
           
-        }
+        } */}
         <h2>
           Arpeggio tab generato&#205;
         </h2>
@@ -146,11 +146,11 @@ class App extends Component
             <ArpeggioOutput arpeggio={this.state.arpeggio}/>
           </div>
 
-          <div className="advertiser-space-app">
+          {/* <div className="advertiser-space-app">
             <div className="advertiser-space-app-contents">
               ad goes here
             </div>
-          </div>
+          </div> */}
         </div>
   
       </div>
