@@ -165,7 +165,6 @@ class GuitarString extends MusicObject
         }
         catch (error)
         {
-            console.log(error)
             return [0,-1]
         }
     }
