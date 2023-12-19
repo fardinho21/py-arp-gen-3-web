@@ -8,6 +8,7 @@ import * as Tone from 'tone'
 
 class App extends Component 
 {
+
   state = {}
   constructor(props)
   {
@@ -19,7 +20,8 @@ class App extends Component
       displayModal: false,
       modalDisplayInterval: this.setModalDisplayInterval(),
       arpeggio: [],
-      requestHistory: []
+      requestHistory: [],
+      toneJSNoteList: [],
     }
 
     this.displayModal = this.displayModal.bind(this);
@@ -106,7 +108,7 @@ class App extends Component
       var fretOrNote= document.getElementById("fret-note").value;
 
     var arpGen = new ArpeggioGenerator(note, scale, startingString, startingOctave, "ASCENDING", "HORIZONTAL", 6, "EADGBE", fretOrNote);
-
+    this.setState({toneJSNoteList: arpGen.getToneJSNoteList()});
     var arpGenPromise = new Promise((resolve, reject) => {
       resolve(arpGen.arpeggiateScale())
     })
@@ -126,8 +128,13 @@ class App extends Component
 
   generateSound()
   {
-    const synth = new Tone.Synth().toDestination();
-    synth.triggerAttackRelease("C4", "8n")
+    // const synth = new Tone.Synth().toDestination();
+    // var now = Tone.now();
+    // for (const [index, noteOctave] of Object.entries(this.state.toneJSNoteList)) 
+    // {
+    //   console.log(index, noteOctave[0][0] + noteOctave[1])
+    //   synth.triggerAttackRelease(noteOctave[0][0]+noteOctave[1], now + index)
+    // }
   }
 
   render () 
