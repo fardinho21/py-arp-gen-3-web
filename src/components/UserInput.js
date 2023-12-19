@@ -101,7 +101,9 @@ const UserInput = (props) =>
             </select>
 
             <button disabled={props.generateButtonDisabled} onClick={props.onGenerate}>Generate!</button>
-            <button onClick={props.onGenerateSound}> AUDIO </button>
+            {/* TODO: fix buttons spacing */}
+            <button onClick={props.onGenerateSound} disabled={props.togglePlayButton}> Play </button> 
+            
         </div>
     )
 }

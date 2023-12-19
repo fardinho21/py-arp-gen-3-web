@@ -158,6 +158,7 @@ class App extends Component
             <UserInput 
               generateButtonDisabled={this.state.generateButtonDisabled} 
               toggleGenerateButton={this.toggleGenerateButton} 
+              togglePlayButton={this.state.toneJSNoteList.length === 0}
               onGenerate={this.onGenerate} 
               onGenerateSound={this.generateSound}
               onSelect={this.onSelect} selectedInput={this.state.selectedInput}/>

@@ -87,18 +87,18 @@ option
 
 .history-wrapper
 {
-  border: 5px solid red;
   display: flex;
   flex-direction: column;
   margin-top: 2rem;
   height: 100%;
+  overflow-x: scroll;
+
 }
 
 .history-wrapper-contents
 {
   margin:auto;
   width: fit-content;
-  overflow-x: hidden;
   text-align: left;
 }
 
