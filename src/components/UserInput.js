@@ -1,8 +1,6 @@
 import {  useEffect } from "react"
 import "./UserInput.css"
 
-
-
 const UserInput = (props) => 
 {
 
@@ -103,6 +101,7 @@ const UserInput = (props) =>
             </select>
 
             <button disabled={props.generateButtonDisabled} onClick={props.onGenerate}>Generate!</button>
+            <button onClick={props.onGenerateSound}> AUDIO </button>
         </div>
     )
 }

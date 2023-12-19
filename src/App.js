@@ -4,6 +4,7 @@ import UserInput from './components/UserInput';
 import ArpeggioOutput from './components/ArpeggioOutput';
 import Modal from './components/Modal';
 import ArpeggioGenerator from "./services/nodejs-arp-gen/ArpeggioGenerator.js"
+import * as Tone from 'tone'
 
 class App extends Component 
 {
@@ -28,6 +29,7 @@ class App extends Component
     this.onModalExitButtonClick = this.onModalExitButtonClick.bind(this);
     this.onSelect = this.onSelect.bind(this);
     this.onGenerate = this.onGenerate.bind(this);
+    this.generateSound = this.generateSound.bind(this);
   }
 
   componentWillUnmount()
@@ -122,6 +124,12 @@ class App extends Component
     })
   }
 
+  generateSound()
+  {
+    const synth = new Tone.Synth().toDestination();
+    synth.triggerAttackRelease("C4", "8n")
+  }
+
   render () 
   {
     return (
@@ -144,6 +152,7 @@ class App extends Component
               generateButtonDisabled={this.state.generateButtonDisabled} 
               toggleGenerateButton={this.toggleGenerateButton} 
               onGenerate={this.onGenerate} 
+              onGenerateSound={this.generateSound}
               onSelect={this.onSelect} selectedInput={this.state.selectedInput}/>
           </div>
           <div className='output'>
