@@ -122,7 +122,7 @@ class ArpeggioGenerator extends MusicObject
                 if (this.#fretboard.isEmpty())
                 {
                     didWePopAndCursorPosition = this.#currentString.noteOctaveToFretRepresentation(arpNote, this.#currentOctave, this.#fretboard.getCursor())
-                    // add note and octave to list of notes to play using Tone.
+                    /* add note and octave to list of notes to play using Tone.*/
                     this.#toneJSNoteList.push([arpNote, this.#currentOctave])
                     this.setPreviousFretIndex(this.#currentString.fretIndexAndOctaveFromNote(arpNote)[1])
                 }
@@ -151,7 +151,7 @@ class ArpeggioGenerator extends MusicObject
                     determinedOctave = (noteOctaveAndGuitarStringForNextArpNotePosition[0][0])
                     determinedString = noteOctaveAndGuitarStringForNextArpNotePosition[1]
                     didWePopAndCursorPosition = determinedString.noteOctaveToFretRepresentation(arpNote, determinedOctave, this.#fretboard.getCursor())
-                    // add note and octave to list of notes to play using Tone.
+                    /* add note and octave to list of notes to play using Tone.*/
                     this.#toneJSNoteList.push([arpNote, this.#currentOctave])
                     if (didWePopAndCursorPosition[0])
                     {
