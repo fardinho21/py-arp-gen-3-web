@@ -5,17 +5,14 @@ const HistoryOutput = (props) =>
 {
 
 
-    return 
-    (
+    return(
         <div className="HistoryOutput">
-            <div className="history-wrapper-contents">
-                {
-                    props.requestHistory.length === 0 ? <p>No history</p> :
-                        props.requestHistory.map((entry, index) =>
-                            <>{entry.map((e, i) =>
-                                <><p>{e}</p></>)}<br /></>)
-                }
-            </div>
+            {
+                props.requestHistory.length === 0 ? <p>No history</p> :
+                    props.requestHistory.map((entry, index) =>
+                        <>{entry.map((e, i) =>
+                            <><p>{e}</p></>)}<br /></>)
+            }
         </div>
     )
 }

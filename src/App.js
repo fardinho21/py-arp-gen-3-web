@@ -1,11 +1,11 @@
 import './App.css';
-import * as Tone from 'tone'
 import { Component } from 'react';
-import Modal from './components/Modal.js';
-import UserInput from './components/UserInput.js';
+import UserInput from './components/UserInput';
+import ArpeggioOutput from './components/ArpeggioOutput';
 import HistoryOutput from './components/HistoryOutput.js';
-import ArpeggioOutput from './components/ArpeggioOutput.js';
+import Modal from './components/Modal';
 import ArpeggioGenerator from "./services/nodejs-arp-gen/ArpeggioGenerator.js"
+import * as Tone from 'tone'
 
 class App extends Component 
 {
@@ -159,7 +159,6 @@ class App extends Component
             <UserInput 
               generateButtonDisabled={this.state.generateButtonDisabled} 
               toggleGenerateButton={this.toggleGenerateButton} 
-              togglePlayButton={this.state.toneJSNoteList.length === 0}
               onGenerate={this.onGenerate} 
               onGenerateSound={this.generateSound}
               onSelect={this.onSelect} selectedInput={this.state.selectedInput}/>
@@ -168,7 +167,10 @@ class App extends Component
             <ArpeggioOutput arpeggio={this.state.arpeggio}/>
           </div>
 
-          <HistoryOutput requestHistory={this.state.requestHistory}/>
+          <div className="history">
+            <HistoryOutput requestHistory={this.state.requestHistory}/>
+          </div>
+
         </div>
   
       </div>

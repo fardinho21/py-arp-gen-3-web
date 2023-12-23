@@ -85,7 +85,7 @@ option
   text-align: center;
 }
 
-.history-wrapper
+.history
 {
   display: flex;
   flex-direction: column;
@@ -94,12 +94,6 @@ option
   overflow-x: scroll;
 }
 
-.history-wrapper-contents
-{
-  margin:auto;
-  width: fit-content;
-  text-align: left;
-}
 
 @media (max-width: 700px)
 {
