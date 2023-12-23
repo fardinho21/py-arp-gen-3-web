@@ -1,10 +1,11 @@
 import './App.css';
-import { Component } from 'react';
-import UserInput from './components/UserInput';
-import ArpeggioOutput from './components/ArpeggioOutput';
-import Modal from './components/Modal';
-import ArpeggioGenerator from "./services/nodejs-arp-gen/ArpeggioGenerator.js"
 import * as Tone from 'tone'
+import { Component } from 'react';
+import Modal from './components/Modal.js';
+import UserInput from './components/UserInput.js';
+import HistoryOutput from './components/HistoryOutput.js';
+import ArpeggioOutput from './components/ArpeggioOutput.js';
+import ArpeggioGenerator from "./services/nodejs-arp-gen/ArpeggioGenerator.js"
 
 class App extends Component 
 {
@@ -167,16 +168,7 @@ class App extends Component
             <ArpeggioOutput arpeggio={this.state.arpeggio}/>
           </div>
 
-          <div className="history-wrapper">
-            <div className="history-wrapper-contents">
-              { 
-                this.state.requestHistory.length === 0 ? <p>No history</p> :
-                this.state.requestHistory.map((entry, index) => 
-                  <>{entry.map((e,i) => 
-                    <><p>{e}</p></>)}<br/></>)
-              }
-            </div>
-          </div>
+          <HistoryOutput requestHistory={this.state.requestHistory}/>
         </div>
   
       </div>
