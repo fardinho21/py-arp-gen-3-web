@@ -1,0 +1,15 @@
+.UsersOnline
+{
+    box-sizing: border-box;
+    border:solid 1px red;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    margin: 10% 0 10% 0;
+}
+
+.UsersOnline > p
+{
+    margin: auto;
+    text-align: right;
+}

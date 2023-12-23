@@ -3,6 +3,7 @@ import { Component } from 'react';
 import UserInput from './components/UserInput';
 import ArpeggioOutput from './components/ArpeggioOutput';
 import HistoryOutput from './components/HistoryOutput.js';
+import UsersOnline from './components/UsersOnline.js';
 import Modal from './components/Modal';
 import ArpeggioGenerator from "./services/nodejs-arp-gen/ArpeggioGenerator.js"
 import * as Tone from 'tone'
@@ -18,6 +19,7 @@ class App extends Component
     {
       selectedInput: {note:"---",scale:"---",stringIndex:"---",octave:"---",fretOrNote:"---"},
       generateButtonDisabled: true,
+      playButtonDisabled: true,
       displayModal: false,
       modalDisplayInterval: this.setModalDisplayInterval(),
       arpeggio: [],
@@ -29,6 +31,7 @@ class App extends Component
     this.setArpeggioObject = this.setArpeggioObject.bind(this);
     this.setModalDisplayInterval = this.setModalDisplayInterval.bind(this);
     this.toggleGenerateButton = this.toggleGenerateButton.bind(this);
+    this.togglePlayButton = this.togglePlayButton.bind(this);
     this.onModalExitButtonClick = this.onModalExitButtonClick.bind(this);
     this.onSelect = this.onSelect.bind(this);
     this.onGenerate = this.onGenerate.bind(this);
@@ -66,6 +69,11 @@ class App extends Component
   toggleGenerateButton(value)
   {
     this.setState({generateButtonDisabled: value})
+  }
+
+  togglePlayButton(value)
+  {
+    this.setState({playButtonDisabled: value})
   }
 
   onModalExitButtonClick(event) 
@@ -157,8 +165,10 @@ class App extends Component
         <div className='content'>
           <div className='input'>
             <UserInput 
+              playButtonDisabled={this.state.playButtonDisabled}
               generateButtonDisabled={this.state.generateButtonDisabled} 
               toggleGenerateButton={this.toggleGenerateButton} 
+              togglePlayButton={this.togglePlayButton}
               onGenerate={this.onGenerate} 
               onGenerateSound={this.generateSound}
               onSelect={this.onSelect} selectedInput={this.state.selectedInput}/>
@@ -172,7 +182,8 @@ class App extends Component
           </div>
 
         </div>
-  
+        {/* style this so that its fixed at the bottom of the screen */}
+        <UsersOnline /> 
       </div>
     )
   }

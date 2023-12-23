@@ -1,4 +1,4 @@
-import {  useEffect } from "react"
+import { useEffect } from "react"
 import "./UserInput.css"
 
 const UserInput = (props) => 
@@ -12,6 +12,7 @@ const UserInput = (props) =>
             props.selectedInput.fretOrNote !== "---")
         {  
             props.toggleGenerateButton(false);
+            props.togglePlayButton(false);
         }
     }, [props.selectedInput])
 
@@ -100,9 +101,9 @@ const UserInput = (props) =>
                 <option value="note">Note</option>
             </select>
 
-            <button disabled={props.generateButtonDisabled} onClick={props.onGenerate}>Generate!</button>
+            <button id="final-step" disabled={props.generateButtonDisabled} onClick={props.onGenerate}>Generate!</button>
             {/* TODO: fix buttons spacing */}
-            <button onClick={props.onGenerateSound} disabled={props.togglePlayButton}> Play </button> 
+            <button id="final-step" disabled={props.playButtonDisabled} onClick={props.onGenerateSound}> Play </button> 
             
         </div>
     )
