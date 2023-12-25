@@ -1,49 +1,48 @@
-import util from "util"
-
-import MusicObject from "./MusicObject.js"
-import notesDataBase from "./Note.js"
+import util from "util";
+import MusicObject from "./MusicObject.js";
+import notesDataBase from "./Note.js";
 
 class GuitarString extends MusicObject
 {
-    #octaveRange = {}
-    #fretboardText = []
-    #stringIndex = 0
-    #frets = 22
-    #didWePop  = false
-    #numberOrNote = "note"
+    #octaveRange = {};
+    #fretboardText = [];
+    #stringIndex = 0;
+    #frets = 22;
+    #didWePop  = false;
+    #numberOrNote = "note";
 
     constructor(root, frets =22, octaveRange=[2,3,4], stringIndex=0, numberOrNote="note")
     {
-        super()
+        super();
         this.#frets = frets;
         this.#stringIndex = stringIndex;
         this.#numberOrNote = numberOrNote;
         this.setRoot(root);
-        this.setOctaveRange(octaveRange)
-        this.#fretboardText = "-.".repeat(frets*2).split(".")
+        this.setOctaveRange(octaveRange);
+        this.#fretboardText = "-.".repeat(frets*2).split(".");
         this.#fretboardText.pop();
         this.generateNotes();
     }
     
     toString()
     {
-        return `${this.getRoot()}(${this.#stringIndex})|${this.#fretboardText.join("")} ${JSON.stringify(this.#octaveRange)}`
+        return `${this.getRoot()}(${this.#stringIndex})|${this.#fretboardText.join("")} ${JSON.stringify(this.#octaveRange)}`;
     }
 
     [util.inspect.custom]()
     {
-        return this.toString()
+        return this.toString();
     }
 
     generateNotes()
     {
-        var start = this.findChromaticIndex(this.getRoot())
-        var notesSubset = []
+        var start = this.findChromaticIndex(this.getRoot());
+        var notesSubset = [];
         for (var i = start; i <= start+this.#frets; i++)
         {
-            notesSubset.push(notesDataBase[i % notesDataBase.length])
+            notesSubset.push(notesDataBase[i % notesDataBase.length]);
         }
-        this.setNotes(notesSubset)
+        this.setNotes(notesSubset);
     }
 
     getLengthOfFretboardText()
@@ -58,31 +57,31 @@ class GuitarString extends MusicObject
 
     getStartingOctave()
     {
-        return Object.keys(this.#octaveRange)[0]
+        return Object.keys(this.#octaveRange)[0];
     }
 
     setOctaveRange(octRange)
     {
         try
         {
-            var octaveStartingFretIndex = 0
-            var halfStepsToNextOctave = this.getHalfStepsToNextOctaveOfC(this.getRoot())
+            var octaveStartingFretIndex = 0;
+            var halfStepsToNextOctave = this.getHalfStepsToNextOctaveOfC(this.getRoot());
 
             for (var octave of octRange)
             {
                 if (!octaveStartingFretIndex)
                 {
-                    var temp = [...Array(halfStepsToNextOctave).keys()]
-                    temp = temp.map(temp_e => temp_e + octaveStartingFretIndex)
+                    var temp = [...Array(halfStepsToNextOctave).keys()];
+                    temp = temp.map(temp_e => temp_e + octaveStartingFretIndex);
                     this.#octaveRange[parseInt(octave)] = temp;
-                    octaveStartingFretIndex=halfStepsToNextOctave
-                    continue
+                    octaveStartingFretIndex=halfStepsToNextOctave;
+                    continue;
                 }
 
-                var octaveEnd = octaveStartingFretIndex+12 < this.#frets ? octaveStartingFretIndex + 12 : (octaveStartingFretIndex+12) - (octaveStartingFretIndex + 12) % this.#frets
-                var rangeFinal = octaveEnd - octaveStartingFretIndex
+                var octaveEnd = octaveStartingFretIndex+12 < this.#frets ? octaveStartingFretIndex + 12 : (octaveStartingFretIndex+12) - (octaveStartingFretIndex + 12) % this.#frets;
+                var rangeFinal = octaveEnd - octaveStartingFretIndex;
                 var temp2 = [...Array(rangeFinal == 0 ? 1 : rangeFinal).keys()];
-                temp2 = temp2.map(temp_e => temp_e + octaveStartingFretIndex)
+                temp2 = temp2.map(temp_e => temp_e + octaveStartingFretIndex);
                 this.#octaveRange[parseInt(octave)] = temp2;
                 octaveStartingFretIndex = octaveEnd;
                 
@@ -90,7 +89,7 @@ class GuitarString extends MusicObject
         }
         catch (error)
         {
-            console.log(error)
+            console.log(error);
         }
     }
 
@@ -101,10 +100,10 @@ class GuitarString extends MusicObject
 
     extend()
     {
-        var extension = "-.".repeat(this.#frets).split(".")
-        extension.pop()
+        var extension = "-.".repeat(this.#frets).split(".");
+        extension.pop();
         this.#fretboardText += extension;
-        this.#fretboardText = this.#fretboardText.split(',')
+        this.#fretboardText = this.#fretboardText.split(',');
     }
 
     fretIndexAndOctaveFromNote(note)
@@ -113,27 +112,27 @@ class GuitarString extends MusicObject
         {
             for (const [octave, octaveFretRange] of Object.entries(this.#octaveRange))
             {
-                var fretIndex = this.fretIndexFromNoteAndOctave(note, octave)
+                var fretIndex = this.fretIndexFromNoteAndOctave(note, octave);
                 if (fretIndex != -1)
                 {
-                    return [octave, fretIndex]
+                    return [octave, fretIndex];
                 }
             }
         }
         catch (error)
         {   
-            console.log(error)
-            return [0,-1]
+            console.log(error);
+            return [0,-1];
         }
     }
 
     fretIndexFromNoteAndOctave(note, octave) {
         var fretRangeForOctave = null;
         try {
-            fretRangeForOctave = this.#octaveRange[octave]
+            fretRangeForOctave = this.#octaveRange[octave];
         }
         catch (error) {
-            console.log(error)
+            console.log(error);
             return -1;
         }
 
@@ -145,10 +144,10 @@ class GuitarString extends MusicObject
                 }
             }
             catch (error) {
-                continue
+                continue;
             }
         }
-        return -1
+        return -1;
     }
 
     noteOctaveFromFretIndex(fretIndex)
@@ -159,58 +158,58 @@ class GuitarString extends MusicObject
             {
                 if( octaveFretRange.indexOf(parseInt(fretIndex)) != -1)
                 {
-                    return [this.getNotes()[fretIndex], octave]
+                    return [this.getNotes()[fretIndex], octave];
                 }
             }
         }
         catch (error)
         {
-            return [0,-1]
+            return [0,-1];
         }
     }
 
     noteOctaveToFretRepresentation(note, octave, cursor)
     {
-        this.#didWePop = false
-        var fretIndex = this.fretIndexFromNoteAndOctave(note, octave)
-        var fretIndexAsString = ""
+        this.#didWePop = false;
+        var fretIndex = this.fretIndexFromNoteAndOctave(note, octave);
+        var fretIndexAsString = "";
         if (fretIndex == -1)
         {
-            fretIndexAsString = "X"
+            fretIndexAsString = "X";
         }
         else 
         {
             if (this.#numberOrNote == "number")
             {
-                fretIndexAsString=fretIndex
+                fretIndexAsString=fretIndex;
             }
             else if (this.#numberOrNote == "note")
             {
                 var v = this.noteOctaveFromFretIndex(fretIndex);
-                console.log(v)
-                fretIndexAsString=v[0][0]
+                console.log(v);
+                fretIndexAsString=v[0][0];
             }
 
             if (fretIndexAsString >= 10)
             {
-                this.popFretBoardText()
+                this.popFretBoardText();
             }
         }
         
-        this.#fretboardText[cursor] = `${fretIndexAsString}`
-        return [this.#didWePop, cursor]
+        this.#fretboardText[cursor] = `${fretIndexAsString}`;
+        return [this.#didWePop, cursor];
     }
 
     popFretBoardText()
     {
-        this.#fretboardText.pop()
+        this.#fretboardText.pop();
         this.#didWePop = true;
     }
 
     isEmpty()
     {
-        return this.#fretboardText.join('-').split("-").join('').length == 0
+        return this.#fretboardText.join('-').split("-").join('').length == 0;
     }
 }
 
-export default GuitarString
+export default GuitarString;

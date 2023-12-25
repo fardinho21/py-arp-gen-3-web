@@ -9,9 +9,9 @@ const HistoryOutput = (props) =>
         <div className="HistoryOutput">
             {
                 props.requestHistory.length === 0 ? <p>No history</p> :
-                    props.requestHistory.map((entry, index) =>
-                        <>{entry.map((e, i) =>
-                            <><p>{e}</p></>)}<br /></>)
+                    props.requestHistory.map((entry, index) => 
+                        <>{entry.map((e, i) =>  
+                            <p>{e}</p>)}<br/></>)
             }
         </div>
     )

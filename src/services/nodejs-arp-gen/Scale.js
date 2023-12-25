@@ -1,22 +1,22 @@
-import util from "util"
-import MusicObject from "./MusicObject.js"
+import util from "util";
+import MusicObject from "./MusicObject.js";
 
 class Scale extends MusicObject
 {
 
-    scaleFormulas = {"ion": "wwhwwwh","dor": "whwwwhw","phr": "hwwwhww","lyd": "wwwhwwh","myx": "wwhwwhw","aeo": "whwwhww","loc": "hwwhwww","mel": "whwwwwh","har": "whwwh(wh)h","aug": "(wh)h(wh)h(wh)h","alt": "hwhwwww","wht": "wwwwww","dim": "hwhwhwhw"}
+    scaleFormulas = {"ion": "wwhwwwh","dor": "whwwwhw","phr": "hwwwhww","lyd": "wwwhwwh","myx": "wwhwwhw","aeo": "whwwhww","loc": "hwwhwww","mel": "whwwwwh","har": "whwwh(wh)h","aug": "(wh)h(wh)h(wh)h","alt": "hwhwwww","wht": "wwwwww","dim": "hwhwhwhw"};
 
     constructor(root=["C"], scale="ion")
     {
-        super()
-        this.setRoot(root)
-        this.setNotes([])
-        this.generateScale(scale)
+        super();
+        this.setRoot(root);
+        this.setNotes([]);
+        this.generateScale(scale);
     }
 
     [util.inspect.custom]()
     {
-        return this.getNotes()
+        return this.getNotes();
     }
 
     findScaleDegree(note)
@@ -34,7 +34,7 @@ class Scale extends MusicObject
         }
         catch (error)
         {
-            console.log(error)
+            console.log(error);
             return -1;
         }
     }
@@ -43,12 +43,12 @@ class Scale extends MusicObject
     {
         try
         {
-            return this.getNotes()[scaleDegree % this.getNotes().length]
+            return this.getNotes()[scaleDegree % this.getNotes().length];
         }
         catch (error)
         {
-            console.log(error)
-            return undefined
+            console.log(error);
+            return undefined;
         }
     }
 
@@ -56,18 +56,18 @@ class Scale extends MusicObject
     {
         try
         {
-            var pattern = this.scaleFormulas[scale]
-            var xSteps = 0
-            var grouped = false
-            var currentNote = this.getRoot()
+            var pattern = this.scaleFormulas[scale];
+            var xSteps = 0;
+            var grouped = false;
+            var currentNote = this.getRoot();
             for (var e of pattern)
             {
                 switch (e) {
                     case "w":
-                        xSteps += 2
+                        xSteps += 2;
                         break;
                     case "h":
-                        xSteps += 1
+                        xSteps += 1;
                         break;
                     case "(":
                         grouped = true;
@@ -81,44 +81,44 @@ class Scale extends MusicObject
 
                 if (!grouped)
                 {
-                    var noteXStepsAway = this.xStepsFromNote(currentNote, xSteps)
-                    this.addNote(noteXStepsAway)
-                    currentNote = noteXStepsAway
-                    xSteps=0
+                    var noteXStepsAway = this.xStepsFromNote(currentNote, xSteps);
+                    this.addNote(noteXStepsAway);
+                    currentNote = noteXStepsAway;
+                    xSteps=0;
                 }
             }
 
-            this.adjustScale()
+            this.adjustScale();
         }
         catch (error)
         {
-            console.log(error)
+            console.log(error);
         }
     }
 
     generateArpeggioForNote(note) 
     {
         if (!this.getRoot().length)
-            return "Scale::Error: root is not set."
+            return "Scale::Error: root is not set.";
         if (!this.getNotes().length)
-            return "Scale::Error: Scale is not generated."
+            return "Scale::Error: Scale is not generated.";
 
         try 
         {
-            var arp = []
-            var scaleDegreeRoot = this.findScaleDegree(note)
-            var incrementer = 0
+            var arp = [];
+            var scaleDegreeRoot = this.findScaleDegree(note);
+            var incrementer = 0;
             while (arp.length < 4) 
             {
-                var nt = this.getNoteAtScaleDegree(scaleDegreeRoot + incrementer)
-                arp.push(nt)
-                incrementer += 2
+                var nt = this.getNoteAtScaleDegree(scaleDegreeRoot + incrementer);
+                arp.push(nt);
+                incrementer += 2;
             }
             return arp;
         }
         catch (error) 
         {
-            console.log(error)
+            console.log(error);
             return -1;
         }
     }

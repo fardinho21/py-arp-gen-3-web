@@ -1,10 +1,10 @@
-import util from "util"
-import notesDataBase from "./Note.js"
+import util from "util";
+import notesDataBase from "./Note.js";
 
 class MusicObject
 {
-    #notes=[]
-    #root=[]
+    #notes=[];
+    #root=[];
     constructor()
     {
 
@@ -12,7 +12,7 @@ class MusicObject
 
     [util.inspect.custom]()
     {
-        return this.#notes.join(" ")
+        return this.#notes.join(" ");
     }
 
     getNotes() {return this.#notes;}
@@ -29,7 +29,7 @@ class MusicObject
         {
             for (var i = 0; i < notesDataBase.length; i++)
             {
-                var current = notesDataBase[i]
+                var current = notesDataBase[i];
                 for (var e in current)
                 {
                     if (current[e] == note[0])
@@ -48,42 +48,40 @@ class MusicObject
     {
         try
         {
-            return notesDataBase[index % notesDataBase.length]
+            return notesDataBase[index % notesDataBase.length];
         }
         catch (error)
         {
-            console.log(error)
+            console.log(error);
             return undefined;
         }
     }
 
-    //returns the note that is one whole-step away from the argument note
     wholeStepFromNote(note)
     {
         try 
         {
-            var wholestep = this.findChromaticIndex(note)+2
-            return this.findNoteFromChromaticIndex(wholestep)    
+            var wholestep = this.findChromaticIndex(note)+2;
+            return this.findNoteFromChromaticIndex(wholestep);    
         } 
         catch (error) 
         {
-            console.log(error)
-            return undefined
+            console.log(error);
+            return undefined;
         }
     }
 
-    //returns the note that is one half-step away from the arguement note
     halfStepFromNote(note)
     {
         try 
         {
-            var halfsteps = this.findChromaticIndex(note)+2
-            return this.findNoteFromChromaticIndex(halfsteps)    
+            var halfsteps = this.findChromaticIndex(note)+2;
+            return this.findNoteFromChromaticIndex(halfsteps);    
         } 
         catch (error) 
         {
-            console.log(error)
-            return undefined
+            console.log(error);
+            return undefined;
         }
     }
 
@@ -91,13 +89,13 @@ class MusicObject
     {
         try 
         {
-            var variablesteps = this.findChromaticIndex(note)+steps
-            return this.findNoteFromChromaticIndex(variablesteps)    
+            var variablesteps = this.findChromaticIndex(note)+steps;
+            return this.findNoteFromChromaticIndex(variablesteps); 
         } 
         catch (error) 
         {
-            console.log(error)
-            return undefined
+            console.log(error);
+            return undefined;
         }
     }
 
@@ -105,11 +103,11 @@ class MusicObject
     {
         try 
         {
-            return notesDataBase.length - this.findChromaticIndex(note)
+            return notesDataBase.length - this.findChromaticIndex(note);
         } 
         catch (error) 
         {
-            console.log(error)
+            console.log(error);
             return -1;
         }
     }
@@ -118,22 +116,21 @@ class MusicObject
     {
         try 
         {
-            return Math.abs(this.findChromaticIndex(note1)-this.findChromaticIndex(note2))
+            return Math.abs(this.findChromaticIndex(note1)-this.findChromaticIndex(note2));
         } 
         catch (error) 
         {
-            console.log(error)
+            console.log(error);
             return -1;
         }
     }
 
-    // THIS SHOULD ONLY BE CALLED BY Scale::generateScale(scale)
     adjustScale()
     {
-        this.#notes.pop()
-        this.#notes.reverse()
-        this.#notes.push(this.#root)
-        this.#notes.reverse()
+        this.#notes.pop();
+        this.#notes.reverse();
+        this.#notes.push(this.#root);
+        this.#notes.reverse();
     }
 }
 

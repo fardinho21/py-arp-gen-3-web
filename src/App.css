@@ -1,4 +1,5 @@
-@font-face {
+@font-face 
+{
   font-family: pastorOfMuppets;
   src: url(PastorofMuppets.TTF);
 }
@@ -9,6 +10,7 @@
   display: flex;
   flex-direction: column;
 }
+
 .App > .modal-wrapper
 {
   padding: auto;
@@ -21,6 +23,7 @@
   position: fixed;
  
 }
+
 .content
 {
   display: flex; 
@@ -54,7 +57,6 @@ h2
 h4
 {
   font-family: pastorOfMuppets;
-
   font-size: 50px;
   color:black;
   text-shadow: 

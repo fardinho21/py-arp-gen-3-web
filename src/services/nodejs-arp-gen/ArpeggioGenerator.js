@@ -1,177 +1,176 @@
-import util from "util"
-import MusicObject from "./MusicObject.js"
-import Scale from  "./Scale.js"
-import Fretboard from './Fretboard.js'
+import util from "util";
+import MusicObject from "./MusicObject.js";
+import Scale from  "./Scale.js";
+import Fretboard from './Fretboard.js';
 
 class ArpeggioGenerator extends MusicObject
 {
 
-    #toneJSNoteList = [] 
+    #toneJSNoteList = [];
 
-    #previousString = null
-    #previousFretIndex = -1
-    #previousOctave = 0
-    #previousNote = []
+    #previousString = null;
+    #previousFretIndex = -1;
+    #previousOctave = 0;
+    #previousNote = [];
 
-    #currentString = null
-    #currentOctave = 0
+    #currentString = null;
+    #currentOctave = 0;
     
-    #patternRootOctave = 0
-    #patternRootFretIndex = -1
-    #patternRootStringIndex = null
-    #patternRootNote = []
+    #patternRootOctave = 0;
+    #patternRootFretIndex = -1;
+    #patternRootStringIndex = null;
+    #patternRootNote = [];
 
-    #fretboard = null
-    #scale = null
-    #direction = ""
-    #axis = ""
+    #fretboard = null;
+    #scale = null;
+    #direction = "";
+    #axis = "";
 
     constructor(root, scale, stringIndex, octave, direction, axis, numberOfStrings=6, tuning="EADGBE", numberOrNote="number")
     {
         super();
-
-        this.#fretboard = new Fretboard(22, tuning, numberOrNote)
-        this.setRoot(root)
-        this.setScale(scale)
-        this.setPreviousNote(root)
-        this.setCurrentOctave(octave)
-        this.setPreviousOctave(0)
-        this.setCurrentString(stringIndex)
-        this.setPreviousString(null)
-        this.setNotes([])
+        this.#fretboard = new Fretboard(22, tuning, numberOrNote);
+        this.setRoot(root);
+        this.setScale(scale);
+        this.setPreviousNote(root);
+        this.setCurrentOctave(octave);
+        this.setPreviousOctave(0);
+        this.setCurrentString(stringIndex);
+        this.setPreviousString(null);
+        this.setNotes([]);
         
     }
 
     [util.inspect.custom]()
     {
-        return this.#fretboard.toString()
+        return this.#fretboard.toString();
     }
 
     setScale(scale)
     {
-        this.#scale = new Scale(this.getRoot(), scale)
+        this.#scale = new Scale(this.getRoot(), scale);
     }
 
     getScale()
     {
-        return this.#scale
+        return this.#scale;
     }
 
     setPreviousString(stringIndexOrNull)
     {
         if (stringIndexOrNull == null)
         {
-            this.#previousString = null
-            this.setPreviousOctave(0)
-            return null
+            this.#previousString = null;
+            this.setPreviousOctave(0);
+            return null;
         }
-        this.#previousString = this.#fretboard.getGuitarStringFromIndex(stringIndexOrNull)
-        this.setPreviousOctave(this.#previousString.getStartingOctave())
+        this.#previousString = this.#fretboard.getGuitarStringFromIndex(stringIndexOrNull);
+        this.setPreviousOctave(this.#previousString.getStartingOctave());
     }
 
     setPreviousNote(note)
     {
-        this.#previousNote = note
+        this.#previousNote = note;
     }
 
     setPreviousOctave(octave)
     {
-        this.#previousOctave = parseInt(octave)
+        this.#previousOctave = parseInt(octave);
     }
 
     setPreviousFretIndex(fretIndex)
     {
-        this.#previousFretIndex = parseInt(fretIndex)
+        this.#previousFretIndex = parseInt(fretIndex);
     }
 
     setCurrentString(stringIndex)
     {
-        this.#currentString = this.#fretboard.getGuitarStringFromIndex(stringIndex)
-        this.setCurrentOctave(this.#currentString.getStartingOctave())
+        this.#currentString = this.#fretboard.getGuitarStringFromIndex(stringIndex);
+        this.setCurrentOctave(this.#currentString.getStartingOctave());
     }
 
     setCurrentOctave(octave)
     {
-        this.#currentOctave = parseInt(octave)
+        this.#currentOctave = parseInt(octave);
     }
 
     clearVariables()
     {
-        this.#previousString = null
-        this.#previousNote = []
-        this.#previousOctave = 0
-        this.#currentString = null
-        this.#currentOctave = 0
+        this.#previousString = null;
+        this.#previousNote = [];
+        this.#previousOctave = 0;
+        this.#currentString = null;
+        this.#currentOctave = 0;
     }
 
     arpeggiateScale()
     {
-        this.#patternRootNote = this.#scale.getNotes()[0]
-        this.#patternRootStringIndex = this.#currentString.getStringIndex()
-        this.#patternRootFretIndex = this.#fretboard.getGuitarStringFromIndex(this.#patternRootStringIndex).fretIndexAndOctaveFromNote(this.#patternRootNote)[1]
-        this.#patternRootOctave = this.#fretboard.getGuitarStringFromIndex(this.#patternRootStringIndex).noteOctaveFromFretIndex(this.#patternRootFretIndex)
+        this.#patternRootNote = this.#scale.getNotes()[0];
+        this.#patternRootStringIndex = this.#currentString.getStringIndex();
+        this.#patternRootFretIndex = this.#fretboard.getGuitarStringFromIndex(this.#patternRootStringIndex).fretIndexAndOctaveFromNote(this.#patternRootNote)[1];
+        this.#patternRootOctave = this.#fretboard.getGuitarStringFromIndex(this.#patternRootStringIndex).noteOctaveFromFretIndex(this.#patternRootFretIndex);
 
         for (const [scaleDegree, scaleNote] of Object.entries(this.#scale.getNotes()))
         {/* generate an 4 note arpeggio for the current scaleNote*/
-            var fourNoteArpeggio = this.#scale.generateArpeggioForNote(scaleNote)
-            var arpStartStringIndex = this.#currentString.getStringIndex()
-            var didWePopAndCursorPosition = []
+            var fourNoteArpeggio = this.#scale.generateArpeggioForNote(scaleNote);
+            var arpStartStringIndex = this.#currentString.getStringIndex();
+            var didWePopAndCursorPosition = [];
 
             for (const [arpNoteIndex, arpNote] of Object.entries(fourNoteArpeggio))
             { /*determine where to place the arpNote*/
                 if (this.#fretboard.isEmpty())
                 {
-                    didWePopAndCursorPosition = this.#currentString.noteOctaveToFretRepresentation(arpNote, this.#currentOctave, this.#fretboard.getCursor())
+                    didWePopAndCursorPosition = this.#currentString.noteOctaveToFretRepresentation(arpNote, this.#currentOctave, this.#fretboard.getCursor());
                     /* add note and octave to list of notes to play using Tone.*/
-                    this.#toneJSNoteList.push([arpNote, this.#currentOctave])
-                    this.setPreviousFretIndex(this.#currentString.fretIndexAndOctaveFromNote(arpNote)[1])
+                    this.#toneJSNoteList.push([arpNote, this.#currentOctave]);
+                    this.setPreviousFretIndex(this.#currentString.fretIndexAndOctaveFromNote(arpNote)[1]);
                 }
                 else if (!this.#fretboard.isEmpty())
                 {
-                    var determinedFretIndex =0
-                    var determinedOctave = 0
-                    var determinedString = null
-                    var noteOctaveAndGuitarStringForNextArpNotePosition = null
-                    var condition = Math.ceil(this.#fretboard.getCursor()/2) >= (Math.floor(this.#fretboard.getFretboardDisplayLength()/2) - 3)
+                    var determinedFretIndex =0;
+                    var determinedOctave = 0;
+                    var determinedString = null;
+                    var noteOctaveAndGuitarStringForNextArpNotePosition = null;
+                    var condition = Math.ceil(this.#fretboard.getCursor()/2) >= (Math.floor(this.#fretboard.getFretboardDisplayLength()/2) - 3);
                     
                     if (condition)
                     {
-                        this.#fretboard.extendFretboard()
+                        this.#fretboard.extendFretboard();
                     }
                     if (arpNoteIndex == 0)
                     {
-                        noteOctaveAndGuitarStringForNextArpNotePosition = this.determineStartArpNotePosition(arpNote)
+                        noteOctaveAndGuitarStringForNextArpNotePosition = this.determineStartArpNotePosition(arpNote);
                     }
                     else 
                     {
-                        noteOctaveAndGuitarStringForNextArpNotePosition = this.determineNextArpNotePosition(arpNote)
+                        noteOctaveAndGuitarStringForNextArpNotePosition = this.determineNextArpNotePosition(arpNote);
                     }
 
-                    determinedFretIndex = (noteOctaveAndGuitarStringForNextArpNotePosition[0][1])
-                    determinedOctave = (noteOctaveAndGuitarStringForNextArpNotePosition[0][0])
-                    determinedString = noteOctaveAndGuitarStringForNextArpNotePosition[1]
-                    didWePopAndCursorPosition = determinedString.noteOctaveToFretRepresentation(arpNote, determinedOctave, this.#fretboard.getCursor())
+                    determinedFretIndex = (noteOctaveAndGuitarStringForNextArpNotePosition[0][1]);
+                    determinedOctave = (noteOctaveAndGuitarStringForNextArpNotePosition[0][0]);
+                    determinedString = noteOctaveAndGuitarStringForNextArpNotePosition[1];
+                    didWePopAndCursorPosition = determinedString.noteOctaveToFretRepresentation(arpNote, determinedOctave, this.#fretboard.getCursor());
                     /* add note and octave to list of notes to play using Tone.*/
-                    this.#toneJSNoteList.push([arpNote, this.#currentOctave])
+                    this.#toneJSNoteList.push([arpNote, this.#currentOctave]);
                     if (didWePopAndCursorPosition[0])
                     {
-                        didWePopAndCursorPosition =[]
+                        didWePopAndCursorPosition =[];
                     }
-                    this.setCurrentString(determinedString.getStringIndex())
-                    this.setCurrentOctave(determinedOctave)
-                    this.setPreviousFretIndex(determinedFretIndex)
+                    this.setCurrentString(determinedString.getStringIndex());
+                    this.setCurrentOctave(determinedOctave);
+                    this.setPreviousFretIndex(determinedFretIndex);
 
 
                 }
-                this.setPreviousNote(arpNote)
-                this.setPreviousString(this.#currentString.getStringIndex())
-                this.#fretboard.incrementCursor(4)
+                this.setPreviousNote(arpNote);
+                this.setPreviousString(this.#currentString.getStringIndex());
+                this.#fretboard.incrementCursor(4);
             }
             
-            this.setCurrentString(arpStartStringIndex)
-            this.setPreviousNote([])            
-            this.setPreviousString(null)
-            this.setPreviousFretIndex(-1)
+            this.setCurrentString(arpStartStringIndex);
+            this.setPreviousNote([]);
+            this.setPreviousString(null);
+            this.setPreviousFretIndex(-1);
         }
         return this.#fretboard.toString();
     }
@@ -181,16 +180,16 @@ class ArpeggioGenerator extends MusicObject
         for (var index = this.#currentString.getStringIndex(); index < this.#fretboard.getNumberOfStrings(); index++)
         {
             var currentArpNoteFretIndexAndOctave = 
-                this.#fretboard.getGuitarStringFromIndex(index).fretIndexAndOctaveFromNote(currentArpNote)
+                this.#fretboard.getGuitarStringFromIndex(index).fretIndexAndOctaveFromNote(currentArpNote);
             
-            var differenceFromPreviousNote = Math.abs(currentArpNoteFretIndexAndOctave[1] - this.#previousFretIndex)
+            var differenceFromPreviousNote = Math.abs(currentArpNoteFretIndexAndOctave[1] - this.#previousFretIndex);
             if (differenceFromPreviousNote > 3)
             {
-                continue
+                continue;
             }
             else
             {
-                return [currentArpNoteFretIndexAndOctave, this.#fretboard.getGuitarStringFromIndex(index)]
+                return [currentArpNoteFretIndexAndOctave, this.#fretboard.getGuitarStringFromIndex(index)];
             }
         } 
     }
@@ -200,16 +199,16 @@ class ArpeggioGenerator extends MusicObject
         for (var index = this.#currentString.getStringIndex(); index < this.#fretboard.getNumberOfStrings(); index++)
         {
             var currentArpNoteFretIndexAndOctave = 
-                this.#fretboard.getGuitarStringFromIndex(index).fretIndexAndOctaveFromNote(currentArpNote)
+                this.#fretboard.getGuitarStringFromIndex(index).fretIndexAndOctaveFromNote(currentArpNote);
             
-            var differenceFromPatternRoot = Math.abs(currentArpNoteFretIndexAndOctave[1] - this.#patternRootFretIndex)
+            var differenceFromPatternRoot = Math.abs(currentArpNoteFretIndexAndOctave[1] - this.#patternRootFretIndex);
             if (differenceFromPatternRoot > 3)
             {
-                continue
+                continue;
             }
             else
             {
-                return [currentArpNoteFretIndexAndOctave, this.#fretboard.getGuitarStringFromIndex(index)]
+                return [currentArpNoteFretIndexAndOctave, this.#fretboard.getGuitarStringFromIndex(index)];
             }
         }
     }
@@ -220,4 +219,4 @@ class ArpeggioGenerator extends MusicObject
     }
 }
 
-export default ArpeggioGenerator
+export default ArpeggioGenerator;
