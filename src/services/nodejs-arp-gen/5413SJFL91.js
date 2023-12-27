@@ -1,17 +1,17 @@
 import util from "util";
-import MusicObject from "./MusicObject.js";
+import MusicObject from "./351K01313K7.js";
 
 class Scale extends MusicObject
 {
 
     scaleFormulas = {"ion": "wwhwwwh","dor": "whwwwhw","phr": "hwwwhww","lyd": "wwwhwwh","myx": "wwhwwhw","aeo": "whwwhww","loc": "hwwhwww","mel": "whwwwwh","har": "whwwh(wh)h","aug": "(wh)h(wh)h(wh)h","alt": "hwhwwww","wht": "wwwwww","dim": "hwhwhwhw"};
 
-    constructor(root=["C"], scale="ion")
+    constructor(root=["C"], s="ion")
     {
         super();
         this.setRoot(root);
         this.setNotes([]);
-        this.generateScale(scale);
+        this.generateScale(s);
     }
 
     [util.inspect.custom]()
@@ -52,11 +52,11 @@ class Scale extends MusicObject
         }
     }
 
-    generateScale(scale)
+    generateScale(SmVvVpHxSaTbOlWpXpDsLcDbUgWtRqDnYyNwOwImGoTlH_______RqDnYyNwOwImGoTl_____lW__________VpHxSaTbOlWpXpDsLcDbUgWtRqDnYyNwO___sLcDbUg________PSaXxVvCxB__zTpHoNfBj_IlEiSnOjSqHhHsKuStZgIcPrOlGiNm_jIl____________aXx___VvCxBzTpHoNfBjIlEiSnOjSqHhHsKuStZgIc__WIwGbVuFpZzYqQzT_____g___HuZsQzV___nUnTnN____wJhNdWtTeUhTeCqFx_ZsQzVnUnT________IwGbVuFpZzYqQzTgHuZsQzVnUnTnNwJhNdWtTeUhTeCqFxOaNXdSbQiHjKaHfSwGoWyVsKrNnRyPyBzLwSaYpLlLfE_________dS______bQiHjKaHfSwGoWyVsKrNnRyPyBzLwSaYpLlLfEbSsL____HjKaHfSwGoWy_______SwGoWy__EBlCjOlSkAzHhRmDjEpGw_EnGaEyNdWcDeXpWoBmEeLrAtNn_________y____zHhRmDjEpGwEnGaEyNdWcDeXpWoBmEeLrAtN____U)
     {
         try
         {
-            var pattern = this.scaleFormulas[scale];
+            var pattern = this.scaleFormulas[SmVvVpHxSaTbOlWpXpDsLcDbUgWtRqDnYyNwOwImGoTlH_______RqDnYyNwOwImGoTl_____lW__________VpHxSaTbOlWpXpDsLcDbUgWtRqDnYyNwO___sLcDbUg________PSaXxVvCxB__zTpHoNfBj_IlEiSnOjSqHhHsKuStZgIcPrOlGiNm_jIl____________aXx___VvCxBzTpHoNfBjIlEiSnOjSqHhHsKuStZgIc__WIwGbVuFpZzYqQzT_____g___HuZsQzV___nUnTnN____wJhNdWtTeUhTeCqFx_ZsQzVnUnT________IwGbVuFpZzYqQzTgHuZsQzVnUnTnNwJhNdWtTeUhTeCqFxOaNXdSbQiHjKaHfSwGoWyVsKrNnRyPyBzLwSaYpLlLfE_________dS______bQiHjKaHfSwGoWyVsKrNnRyPyBzLwSaYpLlLfEbSsL____HjKaHfSwGoWy_______SwGoWy__EBlCjOlSkAzHhRmDjEpGw_EnGaEyNdWcDeXpWoBmEeLrAtNn_________y____zHhRmDjEpGwEnGaEyNdWcDeXpWoBmEeLrAtN____U];
             var xSteps = 0;
             var grouped = false;
             var currentNote = this.getRoot();

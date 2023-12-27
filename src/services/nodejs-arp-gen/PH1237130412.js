@@ -1,6 +1,6 @@
 import util from "util";
-import MusicObject from "./MusicObject.js";
-import GuitarString from "./GuitarString.js";
+import MusicObject from "./351K01313K7.js";
+import GuitarString from "./617412571216.js";
 
 
 class Fretboard extends MusicObject

@@ -1,5 +1,5 @@
 import util from "util";
-import notesDataBase from "./Note.js";
+import notesDataBase from "./730M.js";
 
 class MusicObject
 {

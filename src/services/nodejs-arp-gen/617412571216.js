@@ -1,6 +1,6 @@
 import util from "util";
-import MusicObject from "./MusicObject.js";
-import notesDataBase from "./Note.js";
+import MusicObject from "./351K01313K7.js";
+import notesDataBase from "./730M.js";
 
 class GuitarString extends MusicObject
 {
