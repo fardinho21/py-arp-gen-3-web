@@ -1,17 +1,10 @@
-.HistoryOutput
-{
-  margin:auto;
+.HistoryOutput {
+  margin: auto;
   width: fit-content;
   text-align: left;
 }
 
-.HistoryOutput > p
-{
-  border: solid 1px blue;
-}
 
-.history-list
-{
+.history-list {
   display: flex;
-  
 }
