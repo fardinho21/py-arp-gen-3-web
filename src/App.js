@@ -6,15 +6,18 @@ import HistoryOutput from './components/HistoryOutput.js';
 import UsersOnline from './components/UsersOnline.js';
 import Modal from './components/Modal';
 import ArpeggioGenerator from "./services/nodejs-arp-gen/ArpeggioGenerator.js"
-import * as Tone from 'tone'
+import * as Tone from "tone";
 
 class App extends Component 
 {
 
-  state = {}
+  state = {};
+  #synth = null;
+  #part = null;
+
   constructor(props)
   {
-    super(props)
+    super(props);
     this.state = 
     {
       selectedInput: {note:"---",scale:"---",stringIndex:"---",octave:"---",fretOrNote:"---"},
@@ -25,6 +28,7 @@ class App extends Component
       arpeggio: [],
       requestHistory: [],
       toneJSNoteList: [],
+      audioServiceLoaded: false
     }
 
     this.displayModal = this.displayModal.bind(this);
@@ -35,50 +39,65 @@ class App extends Component
     this.onModalExitButtonClick = this.onModalExitButtonClick.bind(this);
     this.onSelect = this.onSelect.bind(this);
     this.onGenerate = this.onGenerate.bind(this);
-    this.generateSound = this.generateSound.bind(this);
+    this.audioServiceLoaded = this.loadAudioService.bind(this);
+  }
+
+  loadAudioService()
+  {
+    this.setState({audioServiceLoaded: true});
+    this.#synth = new Tone.Synth().toDestination();
+    this.#part = new Tone.Part(((time, note) => {
+      this.#synth.triggerAttackRelease(note, "8n", time);
+    }), [[0, "C3"],["0:2", "D3"],["0:3:2", "G3"]]);
+
   }
 
   componentWillUnmount()
   {
-    clearInterval(this.state.modalDisplayInterval)
+    clearInterval(this.state.modalDisplayInterval);
+  }
+
+  componentDidMount()
+  {
+    // this.loadAudioService();
   }
   
   displayModal(value)
   {
-    this.setState({displayModal: value})
+    this.setState({displayModal: value});
   }
 
   setArpeggioObject(arpeggioObject)
   {
-    this.setState({arpeggio: arpeggioObject})
-    var l = this.state.requestHistory
-    l.push(arpeggioObject)
-    this.setState({requestHistory: l})
-    console.log(this.state)
+    this.setState({arpeggio: arpeggioObject});
+    var l = this.state.requestHistory;
+    l.push(arpeggioObject);
+    this.setState({requestHistory: l});
+    console.log(this.state);
   }
 
   setModalDisplayInterval()
   {
     return setInterval(() => {
       if (!this.state.displayModal)
-        this.setState({ displayModal: true })
+        this.setState({ displayModal: true });
     }, 15000);
   
   } 
 
   toggleGenerateButton(value)
   {
-    this.setState({generateButtonDisabled: value})
+    this.setState({generateButtonDisabled: value});
   }
 
   togglePlayButton(value)
   {
-    this.setState({playButtonDisabled: value})
+    this.setState({playButtonDisabled: value});
   }
 
   onModalExitButtonClick(event) 
   {
-    this.setState({displayModal: false})
+    this.setState({displayModal: false});
   }
 
   onSelect(event) 
@@ -86,20 +105,20 @@ class App extends Component
     switch (event.target.id) 
     {
       case "note":
-        this.setState({selectedInput: {...this.state.selectedInput, note: event.target.value}})
+        this.setState({selectedInput: {...this.state.selectedInput, note: event.target.value}});
         break;
       case "scale":
-        this.setState({selectedInput: {...this.state.selectedInput, scale: event.target.value}})
+        this.setState({selectedInput: {...this.state.selectedInput, scale: event.target.value}});
         break;
       case "starting-string":
-        this.setState({ selectedInput: { ...this.state.selectedInput, stringIndex: event.target.value}})
+        this.setState({ selectedInput: { ...this.state.selectedInput, stringIndex: event.target.value}});
         this.toggleGenerateButton(true);
         break;
       case "starting-octave":
-        this.setState({ selectedInput: { ...this.state.selectedInput, octave: event.target.value}})
+        this.setState({ selectedInput: { ...this.state.selectedInput, octave: event.target.value}});
         break;
       case "fret-note":
-        this.setState({ selectedInput: { ...this.state.selectedInput, fretOrNote: event.target.value }})
+        this.setState({ selectedInput: { ...this.state.selectedInput, fretOrNote: event.target.value }});
         break;
       default:
         break;
@@ -108,42 +127,37 @@ class App extends Component
 
   async onGenerate(event)
   {
-      event.stopPropagation();
-      event.preventDefault();
-      var note= document.getElementById("note").value;
-      var scale= document.getElementById("scale").value;
-      var startingString= document.getElementById("starting-string").value;
-      var startingOctave= document.getElementById("starting-octave").value;
-      var fretOrNote= document.getElementById("fret-note").value;
+    event.stopPropagation();
+    event.preventDefault();
+    var note= document.getElementById("note").value;
+    var scale= document.getElementById("scale").value;
+    var startingString= document.getElementById("starting-string").value;
+    var startingOctave= document.getElementById("starting-octave").value;
+    var fretOrNote= document.getElementById("fret-note").value;
 
     var arpGen = new ArpeggioGenerator(note, scale, startingString, startingOctave, "ASCENDING", "HORIZONTAL", 6, "EADGBE", fretOrNote);
     this.setState({toneJSNoteList: arpGen.getToneJSNoteList()});
     var arpGenPromise = new Promise((resolve, reject) => {
-      resolve(arpGen.arpeggiateScale())
+      resolve(arpGen.arpeggiateScale());
     })
     arpGenPromise
     .then(result => 
     {
-      var temparp = []
-      var temp = result.split("\n")
+      var temparp = [];
+      var temp = result.split("\n");
       for (var e in temp) {
-        var esplit = temp[e].split(" {")
-        temparp.push(esplit[0])
+        var esplit = temp[e].split(" {");
+        temparp.push(esplit[0]);
       }
-      this.setArpeggioObject(temparp)
+      this.setArpeggioObject(temparp);
 
     })
   }
 
   generateSound()
-  {
-    // const synth = new Tone.Synth().toDestination();
-    // var now = Tone.now();
-    // for (const [index, noteOctave] of Object.entries(this.state.toneJSNoteList)) 
-    // {
-    //   console.log(index, noteOctave[0][0] + noteOctave[1])
-    //   synth.triggerAttackRelease(noteOctave[0][0]+noteOctave[1], now + index)
-    // }
+  { 
+    this.#part.start(0);
+    Tone.Transport.start();
   }
 
   render () 
