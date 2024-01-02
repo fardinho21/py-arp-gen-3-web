@@ -20,7 +20,7 @@ class App extends Component
     super(props);
     this.state = 
     {
-      selectedInput: {note:"---",scale:"---",stringIndex:"---",octave:"---",fretOrNote:"---"},
+      selectedInput: {note:"---", direction: "ASCENDING", scale:"---",stringIndex:"---",octave:"---",fretOrNote:"---"},
       generateButtonDisabled: true,
       playButtonDisabled: true,
       displayModal: false,
@@ -120,6 +120,9 @@ class App extends Component
       case "fret-note":
         this.setState({ selectedInput: { ...this.state.selectedInput, fretOrNote: event.target.value }});
         break;
+      case "direction":
+        this.setState({selectedInput: { ...this.state.selectedInput, direction: event.target.value }});
+        break;
       default:
         break;
     }
@@ -134,8 +137,9 @@ class App extends Component
     var startingString= document.getElementById("starting-string").value;
     var startingOctave= document.getElementById("starting-octave").value;
     var fretOrNote= document.getElementById("fret-note").value;
+    var direction= document.getElementById("direction").value;
 
-    var arpGen = new ArpeggioGenerator(note, scale, startingString, startingOctave, "ASCENDING", "HORIZONTAL", 6, "EADGBE", fretOrNote);
+    var arpGen = new ArpeggioGenerator(note, scale, startingString, startingOctave, direction, "HORIZONTAL", 6, "EADGBE", fretOrNote);
     this.setState({toneJSNoteList: arpGen.getToneJSNoteList()});
     var arpGenPromise = new Promise((resolve, reject) => {
       resolve(arpGen.arpeggiateScale());

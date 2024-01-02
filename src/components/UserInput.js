@@ -101,6 +101,14 @@ const UserInput = (props) =>
                 <option value="note">Note</option>
             </select>
 
+
+            <label htmlFor="direction">Direction: </label>
+            <select value={props.selectedInput.direction} onChange={props.onSelect} id="direction" name="direction">
+                <option value="ascending" default={true}>Ascending</option>
+                <option value="descending">Descending</option>
+            </select>
+            
+
             <button id="final-step" disabled={props.generateButtonDisabled} onClick={props.onGenerate}>Generate!</button>
             {/* TODO: fix buttons spacing */}
             <button id="final-step" disabled={props.playButtonDisabled} onClick={props.onGenerateSound}> Play </button> 
