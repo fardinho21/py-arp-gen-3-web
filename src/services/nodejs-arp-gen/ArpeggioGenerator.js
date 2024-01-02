@@ -38,12 +38,18 @@ class ArpeggioGenerator extends MusicObject
         this.setCurrentString(stringIndex);
         this.setPreviousString(null);
         this.setNotes([]);
+        this.setDirection(direction);
         
     }
 
     [util.inspect.custom]()
     {
         return this.#fretboard.toString();
+    }
+
+    setDirection(direction)
+    {
+        this.#direction = direction === "ascending" ? "ASCENDING" : "DESCENDING";
     }
 
     setScale(scale)
@@ -113,7 +119,7 @@ class ArpeggioGenerator extends MusicObject
         for (const [scaleDegree, scaleNote] of Object.entries(this.#scale.getNotes()))
         {/* generate an 4 note arpeggio for the current scaleNote*/
             var fourNoteArpeggio = this.#scale.generateArpeggioForNote(scaleNote);
-            if (this.#direction == "DESCENDING")
+            if (this.#direction === "DESCENDING")
             {
                 fourNoteArpeggio = fourNoteArpeggio.reverse();
             }
