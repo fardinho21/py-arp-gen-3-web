@@ -18,6 +18,7 @@ const UserInput = (props) =>
 
     return(
         <div className="UserInput">
+            {/* Free Tier */}
             <label htmlFor="note">Root Note: </label>
             <select defaultValue={props.selectedInput.note} onChange={props.onSelect} id="note" name="note">
                 <option value="" defaultValue={true}>---</option>
@@ -101,7 +102,7 @@ const UserInput = (props) =>
                 <option value="note">Note</option>
             </select>
 
-
+            {/* Tier I */}
             <label htmlFor="direction">Direction: </label>
             <select value={props.selectedInput.direction} onChange={props.onSelect} id="direction" name="direction">
                 <option value="ascending" default={true}>Ascending</option>
@@ -110,7 +111,9 @@ const UserInput = (props) =>
             
 
             <button id="final-step" disabled={props.generateButtonDisabled} onClick={props.onGenerate}>Generate!</button>
-            {/* TODO: fix buttons spacing */}
+
+            {/* Tier I */}
+            {/* TODO: play button should be disabled when */}
             <button id="final-step" disabled={props.playButtonDisabled} onClick={props.onGenerateSound}> Play </button> 
             
         </div>

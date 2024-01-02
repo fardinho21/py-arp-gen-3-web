@@ -195,6 +195,7 @@ class App extends Component
             <ArpeggioOutput arpeggio={this.state.arpeggio}/>
           </div>
 
+          {/* Tier I */}
           <div className="history">
             <HistoryOutput requestHistory={this.state.requestHistory}/>
           </div>
