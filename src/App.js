@@ -29,7 +29,7 @@ class App extends Component
       requestHistory: [],
       toneJSNoteList: [],
       audioServiceLoaded: false
-    }
+    };
 
     this.displayModal = this.displayModal.bind(this);
     this.setArpeggioObject = this.setArpeggioObject.bind(this);
@@ -38,8 +38,9 @@ class App extends Component
     this.togglePlayButton = this.togglePlayButton.bind(this);
     this.onModalExitButtonClick = this.onModalExitButtonClick.bind(this);
     this.onSelect = this.onSelect.bind(this);
-    this.onGenerate = this.onGenerate.bind(this);
+    this.onGenerateArpeggio = this.onGenerateArpeggio.bind(this);
     this.audioServiceLoaded = this.loadAudioService.bind(this);
+    this.loadAudioService();
   }
 
   loadAudioService()
@@ -82,7 +83,6 @@ class App extends Component
       if (!this.state.displayModal)
         this.setState({ displayModal: true });
     }, 15000);
-  
   } 
 
   toggleGenerateButton(value)
@@ -128,7 +128,7 @@ class App extends Component
     }
   }
 
-  async onGenerate(event)
+  async onGenerateArpeggio(event)
   {
     event.stopPropagation();
     event.preventDefault();
@@ -141,9 +141,11 @@ class App extends Component
 
     var arpGen = new ArpeggioGenerator(note, scale, startingString, startingOctave, direction, "HORIZONTAL", 6, "EADGBE", fretOrNote);
     this.setState({toneJSNoteList: arpGen.getToneJSNoteList()});
+
     var arpGenPromise = new Promise((resolve, reject) => {
       resolve(arpGen.arpeggiateScale());
-    })
+    });
+
     arpGenPromise
     .then(result => 
     {
@@ -154,14 +156,13 @@ class App extends Component
         temparp.push(esplit[0]);
       }
       this.setArpeggioObject(temparp);
-
-    })
+    });
   }
 
   generateSound()
   { 
+    Tone.start();
     this.#part.start(0);
-    Tone.Transport.start();
   }
 
   render () 
@@ -175,7 +176,6 @@ class App extends Component
           </div>
           
         } */}
-
         <div className='header'>
           <h2>Arpeggio </h2> <h4>tab</h4> <h2>generato&#205;</h2>
         </div>
@@ -187,7 +187,7 @@ class App extends Component
               generateButtonDisabled={this.state.generateButtonDisabled} 
               toggleGenerateButton={this.toggleGenerateButton} 
               togglePlayButton={this.togglePlayButton}
-              onGenerate={this.onGenerate} 
+              onGenerateArpeggio={this.onGenerateArpeggio} 
               onGenerateSound={this.generateSound}
               onSelect={this.onSelect} selectedInput={this.state.selectedInput}/>
           </div>

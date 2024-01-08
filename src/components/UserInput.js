@@ -110,7 +110,7 @@ const UserInput = (props) =>
             </select>
             
 
-            <button id="final-step" disabled={props.generateButtonDisabled} onClick={props.onGenerate}>Generate!</button>
+            <button id="final-step" disabled={props.generateButtonDisabled} onClick={props.onGenerateArpeggio}>Generate!</button>
 
             {/* Tier I */}
             {/* TODO: play button should be disabled when */}
