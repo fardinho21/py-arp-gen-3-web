@@ -156,19 +156,26 @@ class ArpeggioGenerator extends MusicObject
                         noteOctaveAndGuitarStringForNextArpNotePosition = this.determineNextArpNotePosition(arpNote);
                     }
 
-                    determinedFretIndex = (noteOctaveAndGuitarStringForNextArpNotePosition[0][1]);
-                    determinedOctave = (noteOctaveAndGuitarStringForNextArpNotePosition[0][0]);
-                    determinedString = noteOctaveAndGuitarStringForNextArpNotePosition[1];
-                    didWePopAndCursorPosition = determinedString.noteOctaveToFretRepresentation(arpNote, determinedOctave, this.#fretboard.getCursor());
-                    /* add note and octave to list of notes to play using Tone.*/
-                    this.#toneJSNoteList.push([arpNote, this.#currentOctave]);
-                    if (didWePopAndCursorPosition[0])
+                    if (noteOctaveAndGuitarStringForNextArpNotePosition[0] != -1)
                     {
-                        didWePopAndCursorPosition =[];
+                        determinedFretIndex = (noteOctaveAndGuitarStringForNextArpNotePosition[0][1]);
+                        determinedOctave = (noteOctaveAndGuitarStringForNextArpNotePosition[0][0]);
+                        determinedString = noteOctaveAndGuitarStringForNextArpNotePosition[1];
+                        didWePopAndCursorPosition = determinedString.noteOctaveToFretRepresentation(arpNote, determinedOctave, this.#fretboard.getCursor());
+                        /* add note and octave to list of notes to play using Tone.*/
+                        /* this.#toneJSNoteList.push([arpNote, this.#currentOctave]); */
+                        if (didWePopAndCursorPosition[0])
+                        {
+                            didWePopAndCursorPosition =[];
+                        }
+                        this.setCurrentString(determinedString.getStringIndex());
+                        this.setCurrentOctave(determinedOctave);
+                        this.setPreviousFretIndex(determinedFretIndex);
                     }
-                    this.setCurrentString(determinedString.getStringIndex());
-                    this.setCurrentOctave(determinedOctave);
-                    this.setPreviousFretIndex(determinedFretIndex);
+                    else 
+                    {
+                        continue;
+                    }
 
 
                 }
@@ -185,43 +192,52 @@ class ArpeggioGenerator extends MusicObject
 
         return this.#fretboard.toString();
     }
-
+    /* Returns an array containing the determined arpeggio note's fret index, octave, and the guitar string
+    index for the next note to be placed. TODO: Handle direction changes*/
     determineNextArpNotePosition(currentArpNote)
     {
+        /* starting from the current guitar string index, 
+        this loops through consecutive guitar string index values */
         for (var index = this.#currentString.getStringIndex(); index < this.#fretboard.getNumberOfStrings(); index++)
         {
-            var currentArpNoteFretIndexAndOctave = 
+            var determinedArpNotesFretIndexAndOctave = 
                 this.#fretboard.getGuitarStringFromIndex(index).fretIndexAndOctaveFromNote(currentArpNote);
             
-            var differenceFromPreviousNote = Math.abs(currentArpNoteFretIndexAndOctave[1] - this.#previousFretIndex);
+            var differenceFromPreviousNote = Math.abs(determinedArpNotesFretIndexAndOctave[1] - this.#previousFretIndex);
             if (differenceFromPreviousNote > 3)
             {
                 continue;
             }
             else
             {
-                return [currentArpNoteFretIndexAndOctave, this.#fretboard.getGuitarStringFromIndex(index)];
+                return [determinedArpNotesFretIndexAndOctave, this.#fretboard.getGuitarStringFromIndex(index)];
             }
         } 
+        return [-1,-1];
     }
 
+    /* Returns an array containing the determined arpeggio note's fret index, octave, and the guitar string
+    index for the starting note to be placed. TODO: Handle direction changes*/
     determineStartArpNotePosition(currentArpNote)
     {
+
+        
         for (var index = this.#currentString.getStringIndex(); index < this.#fretboard.getNumberOfStrings(); index++)
         {
-            var currentArpNoteFretIndexAndOctave = 
+            var determinedStartingArpNotesFretIndexAndOctave = 
                 this.#fretboard.getGuitarStringFromIndex(index).fretIndexAndOctaveFromNote(currentArpNote);
             
-            var differenceFromPatternRoot = Math.abs(currentArpNoteFretIndexAndOctave[1] - this.#patternRootFretIndex);
+            var differenceFromPatternRoot = Math.abs(determinedStartingArpNotesFretIndexAndOctave[1] - this.#patternRootFretIndex);
             if (differenceFromPatternRoot > 3)
             {
                 continue;
             }
             else
             {
-                return [currentArpNoteFretIndexAndOctave, this.#fretboard.getGuitarStringFromIndex(index)];
+                return [determinedStartingArpNotesFretIndexAndOctave, this.#fretboard.getGuitarStringFromIndex(index)];
             }
         }
+        return [-1,-1];
     }
 
     getToneJSNoteList()
