@@ -195,11 +195,6 @@ class GuitarString extends MusicObject
                 primordialFretIndex=v[0][0];
             }
 
-            /* 
-            Check the type of the primordialFretIndex
-
-            if the type is a string
-            */
             if (typeof(primordialFretIndex) == "number" && primordialFretIndex >= 10 )
             {
                 this.popFretBoardText();
