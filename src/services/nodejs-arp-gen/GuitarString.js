@@ -11,7 +11,7 @@ class GuitarString extends MusicObject
     #didWePop  = false;
     #numberOrNote = "number";
 
-    constructor(root, frets =22, octaveRange=[2,3,4], stringIndex=0, numberOrNote="number")
+    constructor(root=["E"], frets =22, octaveRange=[2,3,4], stringIndex=0, numberOrNote="number")
     {
         super();
         this.#frets = frets;
@@ -27,6 +27,11 @@ class GuitarString extends MusicObject
     toString()
     {
         return `${this.getRoot()}(${this.#stringIndex})|${this.#fretboardText.join("")} ${JSON.stringify(this.#octaveRange)}`;
+    }
+
+    getGuitarStringDisplayLength()
+    {
+        return this.#fretboardText.length;
     }
 
     [util.inspect.custom]()
@@ -105,6 +110,7 @@ class GuitarString extends MusicObject
 
     extend()
     {
+        // investigate : this may have something to do with the double-dash bug
         var extension = "-.".repeat(this.#frets).split(".");
         extension.pop();
         this.#fretboardText += extension;
@@ -131,24 +137,30 @@ class GuitarString extends MusicObject
         }
     }
 
-    fretIndexFromNoteAndOctave(note, octave) {
+    fretIndexFromNoteAndOctave(note, octave) 
+    {
         var fretRangeForOctave = null;
-        try {
+        try 
+        {
             fretRangeForOctave = this.#octaveRange[octave];
         }
-        catch (error) {
+        catch (error) 
+        {
             console.log(error);
             return -1;
         }
 
-
-        for (var i in fretRangeForOctave) {
-            try {
-                if (this.getNotes()[i].indexOf(note[0]) != -1) {
+        for (var i in fretRangeForOctave) 
+        {
+            try 
+            {
+                if (this.getNotes()[i].indexOf(note[0]) != -1) 
+                {
                     return i;
                 }
             }
-            catch (error) {
+            catch (error) 
+            {
                 continue;
             }
         }
@@ -213,6 +225,11 @@ class GuitarString extends MusicObject
     {
         this.#fretboardText.pop();
         this.#didWePop = true;
+    }
+
+    appendToFretBoardText()
+    {
+        // todo : for adjustng the fretboard text display
     }
 
     isEmpty()

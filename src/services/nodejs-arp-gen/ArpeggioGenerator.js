@@ -26,7 +26,7 @@ class ArpeggioGenerator extends MusicObject
     #direction = "";
     #axis = "";
 
-    constructor(root, scale, stringIndex, octave, direction, axis, numberOfStrings=6, tuning="EADGBE", numberOrNote="number")
+    constructor(root=["E"], scale="ion", stringIndex=0, octave=2, direction="ASCENDING", axis="HORIZONTAL", numberOfStrings=6, tuning="EADGBE", numberOrNote="number")
     {
         super();
         this.#fretboard = new Fretboard(22, tuning, numberOrNote);
@@ -189,6 +189,7 @@ class ArpeggioGenerator extends MusicObject
                 this.setPreviousNote(arpNote);
                 this.setPreviousString(this.#currentString.getStringIndex());
                 this.#fretboard.incrementCursor(4);
+
             }
             
             this.setCurrentString(arpStartStringIndex);
@@ -196,9 +197,33 @@ class ArpeggioGenerator extends MusicObject
             this.setPreviousString(null);
             this.setPreviousFretIndex(-1);
         }
+        this.evenOutFretboardDisplay();
 
         return this.#fretboard.toString();
     }
+
+    evenOutFretboardDisplay()
+    {
+        var saveThis = {};
+        for (const guitarIndex in this.#fretboard.getGuitarStringMap())
+        {
+            saveThis[guitarIndex] = this.#fretboard.getGuitarStringMap()[guitarIndex].getGuitarStringDisplayLength();
+        }
+        console.log(saveThis);
+
+        var minimum = Math.min(...Object.values(saveThis));
+        console.log(minimum);
+        for (const guitarIndex in Object.keys(saveThis))
+        {
+            var gs = this.#fretboard.getGuitarStringFromIndex(guitarIndex);
+            if (gs.getGuitarStringDisplayLength() == minimum)
+            {
+                //todo
+            }
+        }
+
+    }
+
     /* Returns an array containing the determined arpeggio note's fret index, octave, and the guitar string
     index for the next note to be placed. TODO: Handle direction changes*/
     determineNextArpNotePosition(currentArpNote)
