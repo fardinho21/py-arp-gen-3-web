@@ -9,9 +9,9 @@ class GuitarString extends MusicObject
     #stringIndex = 0;
     #frets = 22;
     #didWePop  = false;
-    #numberOrNote = "note";
+    #numberOrNote = "number";
 
-    constructor(root, frets =22, octaveRange=[2,3,4], stringIndex=0, numberOrNote="note")
+    constructor(root=["E"], frets =22, octaveRange=[2,3,4], stringIndex=0, numberOrNote="number")
     {
         super();
         this.#frets = frets;
@@ -27,6 +27,11 @@ class GuitarString extends MusicObject
     toString()
     {
         return `${this.getRoot()}(${this.#stringIndex})|${this.#fretboardText.join("")} ${JSON.stringify(this.#octaveRange)}`;
+    }
+
+    getGuitarStringDisplayLength()
+    {
+        return this.#fretboardText.length;
     }
 
     [util.inspect.custom]()
@@ -60,6 +65,11 @@ class GuitarString extends MusicObject
         return Object.keys(this.#octaveRange)[0];
     }
 
+    determineOctaveEnd(octaveStartingFretIndex)
+    {
+        return octaveStartingFretIndex+12 < this.#frets ? octaveStartingFretIndex + 12 : (octaveStartingFretIndex+12) - (octaveStartingFretIndex + 12) % this.#frets;
+    }
+
     setOctaveRange(octRange)
     {
         try
@@ -78,7 +88,7 @@ class GuitarString extends MusicObject
                     continue;
                 }
 
-                var octaveEnd = octaveStartingFretIndex+12 < this.#frets ? octaveStartingFretIndex + 12 : (octaveStartingFretIndex+12) - (octaveStartingFretIndex + 12) % this.#frets;
+                var octaveEnd = this.determineOctaveEnd(octaveStartingFretIndex);
                 var rangeFinal = octaveEnd - octaveStartingFretIndex;
                 var temp2 = [...Array(rangeFinal == 0 ? 1 : rangeFinal).keys()];
                 temp2 = temp2.map(temp_e => temp_e + octaveStartingFretIndex);
@@ -100,6 +110,7 @@ class GuitarString extends MusicObject
 
     extend()
     {
+        // investigate : this may have something to do with the double-dash bug
         var extension = "-.".repeat(this.#frets).split(".");
         extension.pop();
         this.#fretboardText += extension;
@@ -126,24 +137,30 @@ class GuitarString extends MusicObject
         }
     }
 
-    fretIndexFromNoteAndOctave(note, octave) {
+    fretIndexFromNoteAndOctave(note, octave) 
+    {
         var fretRangeForOctave = null;
-        try {
+        try 
+        {
             fretRangeForOctave = this.#octaveRange[octave];
         }
-        catch (error) {
+        catch (error) 
+        {
             console.log(error);
             return -1;
         }
 
-
-        for (var i in fretRangeForOctave) {
-            try {
-                if (this.getNotes()[i].indexOf(note[0]) != -1) {
+        for (var i in fretRangeForOctave) 
+        {
+            try 
+            {
+                if (this.getNotes()[i].indexOf(note[0]) != -1) 
+                {
                     return i;
                 }
             }
-            catch (error) {
+            catch (error) 
+            {
                 continue;
             }
         }
@@ -172,31 +189,35 @@ class GuitarString extends MusicObject
     {
         this.#didWePop = false;
         var fretIndex = this.fretIndexFromNoteAndOctave(note, octave);
-        var fretIndexAsString = "";
+        var primordialFretIndex = null;
         if (fretIndex == -1)
         {
-            fretIndexAsString = "X";
+            primordialFretIndex = "X";
         }
         else 
         {
             if (this.#numberOrNote == "number")
             {
-                fretIndexAsString=fretIndex;
+                primordialFretIndex=fretIndex;
             }
             else if (this.#numberOrNote == "note")
             {
                 var v = this.noteOctaveFromFretIndex(fretIndex);
                 console.log(v);
-                fretIndexAsString=v[0][0];
+                primordialFretIndex=v[0][0];
             }
 
-            if (fretIndexAsString >= 10)
+            if (typeof(primordialFretIndex) == "number" && primordialFretIndex >= 10 )
+            {
+                this.popFretBoardText();
+            }
+            else if (typeof(primordialFretIndex) == "string" && primordialFretIndex.length == 2)
             {
                 this.popFretBoardText();
             }
         }
         
-        this.#fretboardText[cursor] = `${fretIndexAsString}`;
+        this.#fretboardText[cursor] = `${primordialFretIndex}`;
         return [this.#didWePop, cursor];
     }
 
@@ -204,6 +225,11 @@ class GuitarString extends MusicObject
     {
         this.#fretboardText.pop();
         this.#didWePop = true;
+    }
+
+    appendToFretBoardText()
+    {
+        // todo : for adjustng the fretboard text display
     }
 
     isEmpty()

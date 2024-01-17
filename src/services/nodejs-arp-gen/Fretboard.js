@@ -68,6 +68,11 @@ class Fretboard extends MusicObject
         this.#fretboardDisplaylength = this.#guitarStrings[0].getLengthOfFretboardText();
     }
 
+    getGuitarStringMap()
+    {
+        return this.#guitarStrings;
+    }
+
     getGuitarStringFromIndex(stringIndex)
     {
         return this.#guitarStrings[stringIndex];
