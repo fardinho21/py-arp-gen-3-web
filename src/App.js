@@ -39,6 +39,7 @@ class App extends Component
     this.onModalExitButtonClick = this.onModalExitButtonClick.bind(this);
     this.onSelect = this.onSelect.bind(this);
     this.onGenerateArpeggio = this.onGenerateArpeggio.bind(this);
+    this.generateSound = this.generateSound.bind(this);
   }
 
   componentWillUnmount()
@@ -126,7 +127,10 @@ class App extends Component
     var fretOrNote= document.getElementById("fret-note").value;
     var direction= document.getElementById("direction").value;
 
+    //generate the pattern
     var arpGen = new ArpeggioGenerator(note, scale, startingString, startingOctave, direction, "HORIZONTAL", 6, "EADGBE", fretOrNote);
+
+    //grab the notes generated
     this.setState({toneJSNoteList: arpGen.getToneJSNoteList()});
 
     var arpGenPromise = new Promise((resolve, reject) => {
@@ -146,11 +150,24 @@ class App extends Component
     });
   }
 
-  generateSound()
+  async generateSound()
   { 
     var synth = new Tone.Synth().toDestination();
-    synth.triggerAttackRelease("C4", "8n");
+    var sequence = [];
 
+    await this.state.toneJSNoteList.map((tjs, index) => {
+      var note = tjs[0].length == 2 ? tjs[0][0]:tjs[0];
+      var octavestring = String(tjs[1]);
+      var tosynth = note + octavestring;
+      sequence.push(tosynth)
+    });
+    console.log(sequence);
+    let now = Tone.Time();
+    let currentTime = 0;
+    sequence.map((note, index) => {
+      synth.triggerAttackRelease(note,"8n", now + currentTime);
+      currentTime+= Tone.Time("8n").toSeconds();
+   });
   }
 
   render () 
