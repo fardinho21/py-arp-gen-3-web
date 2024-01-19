@@ -12,8 +12,8 @@ class App extends Component
 {
 
   state = {};
-  #synth = null;
-  #part = null;
+  #oscillator = {};
+  #part = {};
 
   constructor(props)
   {
@@ -39,18 +39,6 @@ class App extends Component
     this.onModalExitButtonClick = this.onModalExitButtonClick.bind(this);
     this.onSelect = this.onSelect.bind(this);
     this.onGenerateArpeggio = this.onGenerateArpeggio.bind(this);
-    this.audioServiceLoaded = this.loadAudioService.bind(this);
-    this.loadAudioService();
-  }
-
-  loadAudioService()
-  {
-    this.setState({audioServiceLoaded: true});
-    this.#synth = new Tone.Synth().toDestination();
-    this.#part = new Tone.Part(((time, note) => {
-      this.#synth.triggerAttackRelease(note, "8n", time);
-    }), [[0, "C3"],["0:2", "D3"],["0:3:2", "G3"]]);
-
   }
 
   componentWillUnmount()
@@ -60,7 +48,6 @@ class App extends Component
 
   componentDidMount()
   {
-    // this.loadAudioService();
   }
   
   displayModal(value)
@@ -161,8 +148,9 @@ class App extends Component
 
   generateSound()
   { 
-    Tone.start();
-    this.#part.start(0);
+    var synth = new Tone.Synth().toDestination();
+    synth.triggerAttackRelease("C4", "8n");
+
   }
 
   render () 
