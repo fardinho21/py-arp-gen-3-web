@@ -5,7 +5,7 @@ import notesDataBase from "./Note.js";
 class GuitarString extends MusicObject
 {
     #octaveRange = {};
-    fretboardText = [];
+    #fretboardText = [];
     #stringIndex = 0;
     #frets = 22;
     #didWePop  = false;
@@ -19,19 +19,19 @@ class GuitarString extends MusicObject
         this.#numberOrNote = numberOrNote;
         this.setRoot(root);
         this.setOctaveRange(octaveRange);
-        this.fretboardText = "-.".repeat(frets*2).split(".");
-        this.fretboardText.pop();
+        this.#fretboardText = "-.".repeat(frets*2).split(".");
+        this.#fretboardText.pop();
         this.generateNotes();
     }
     
     toString()
     {
-        return `${this.getRoot()}(${this.#stringIndex})|${this.fretboardText.join("")} ${JSON.stringify(this.#octaveRange)}`;
+        return `${this.getRoot()}(${this.#stringIndex})|${this.#fretboardText.join("")} ${JSON.stringify(this.#octaveRange)}`;
     }
 
     getGuitarStringDisplayLength()
     {
-        return this.fretboardText.length;
+        return this.#fretboardText.length;
     }
 
     [util.inspect.custom]()
@@ -52,7 +52,7 @@ class GuitarString extends MusicObject
 
     getLengthOfFretboardText()
     {
-        return this.fretboardText.length;
+        return this.#fretboardText.length;
     }
 
     getStringIndex()
@@ -113,10 +113,10 @@ class GuitarString extends MusicObject
         // investigate : this may have something to do with the double-dash bug
         var extension = "-.".repeat(this.#frets).split(".");
         extension.pop();
-        this.fretboardText += extension;
-        var result = this.fretboardText.search('--');
-        var temp2 = this.fretboardText.slice(0, result) + this.fretboardText.slice(result+1);
-        this.fretboardText = temp2.split(',');
+        this.#fretboardText += extension;
+        var result = this.#fretboardText.search('--');
+        var temp2 = this.#fretboardText.slice(0, result) + this.#fretboardText.slice(result+1);
+        this.#fretboardText = temp2.split(',');
     }
 
     fretIndexAndOctaveFromNote(note)
@@ -219,13 +219,13 @@ class GuitarString extends MusicObject
             }
         }
         
-        this.fretboardText[cursor] = `${primordialFretIndex}`;
+        this.#fretboardText[cursor] = `${primordialFretIndex}`;
         return [this.#didWePop, cursor];
     }
 
     popFretBoardText()
     {
-        this.fretboardText.pop();
+        this.#fretboardText.pop();
         this.#didWePop = true;
     }
 
@@ -236,7 +236,7 @@ class GuitarString extends MusicObject
 
     isEmpty()
     {
-        return this.fretboardText.join('-').split("-").join('').length == 0;
+        return this.#fretboardText.join('-').split("-").join('').length == 0;
     }
 }
 
