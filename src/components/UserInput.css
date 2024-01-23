@@ -30,6 +30,7 @@ input[type=checkbox]
     height: 1.5rem;
     color: black;
     margin: auto;
+    
 }
 
 input[type=checkbox]:checked

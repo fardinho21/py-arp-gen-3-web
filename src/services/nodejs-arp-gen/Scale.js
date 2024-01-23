@@ -6,12 +6,12 @@ class Scale extends MusicObject
 
     scaleFormulas = {"ion": "wwhwwwh","dor": "whwwwhw","phr": "hwwwhww","lyd": "wwwhwwh","myx": "wwhwwhw","aeo": "whwwhww","loc": "hwwhwww","mel": "whwwwwh","har": "whwwh(wh)h","aug": "(wh)h(wh)h(wh)h","alt": "hwhwwww","wht": "wwwwww","dim": "hwhwhwhw", "pentamajor": "ww(wh)w(wh)", "pentaminor": "(wh)ww(wh)w"};
 
-    constructor(root=["C"], scale="ion")
+    constructor(root=["C"], scale="ion", negativeHarmony=false)
     {
         super();
         this.setRoot(root);
         this.setNotes([]);
-        this.generateScale(scale);
+        this.generateScale(scale, negativeHarmony);
     }
 
     [util.inspect.custom]()
@@ -52,7 +52,7 @@ class Scale extends MusicObject
         }
     }
 
-    generateScale(scale)
+    generateScale(scale, negativeHarmony)
     {
         try
         {
@@ -81,7 +81,7 @@ class Scale extends MusicObject
 
                 if (!grouped)
                 {
-                    var noteXStepsAway = this.xStepsFromNote(currentNote, xSteps);
+                    var noteXStepsAway = negativeHarmony ? this.xStepsFromNote(currentNote, xSteps+7) : this.xStepsFromNote(currentNote, xSteps);
                     this.addNote(noteXStepsAway);
                     currentNote = noteXStepsAway;
                     xSteps=0;

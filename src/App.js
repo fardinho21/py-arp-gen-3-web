@@ -126,9 +126,10 @@ class App extends Component
     var startingOctave= document.getElementById("starting-octave").value;
     var fretOrNote= document.getElementById("fret-note").value;
     var direction= document.getElementById("direction").value;
-
+    var negativeHarmony= document.getElementById("negative-harmony").checked;
+    console.log(negativeHarmony);
     //generate the pattern
-    var arpGen = new ArpeggioGenerator(note, scale, startingString, startingOctave, direction, "HORIZONTAL", 6, "EADGBE", fretOrNote);
+    var arpGen = new ArpeggioGenerator(note, scale, startingString, startingOctave, direction, "HORIZONTAL", 6, "EADGBE", fretOrNote, negativeHarmony);
 
     //grab the notes generated
     this.setState({toneJSNoteList: arpGen.getToneJSNoteList()});

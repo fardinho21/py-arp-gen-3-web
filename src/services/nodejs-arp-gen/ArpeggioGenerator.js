@@ -26,12 +26,12 @@ class ArpeggioGenerator extends MusicObject
     #direction = "";
     #axis = "";
 
-    constructor(root=["E"], scale="ion", stringIndex=0, octave=2, direction="ASCENDING", axis="HORIZONTAL", numberOfStrings=6, tuning="EADGBE", numberOrNote="number")
+    constructor(root=["E"], scale="ion", stringIndex=0, octave=2, direction="ASCENDING", axis="HORIZONTAL", numberOfStrings=6, tuning="EADGBE", numberOrNote="number", negativeHarmony=false)
     {
         super();
         this.#fretboard = new Fretboard(22, tuning, numberOrNote);
         this.setRoot(root);
-        this.setScale(scale);
+        this.setScale(scale, negativeHarmony);
         this.setPreviousNote(root);
         this.setCurrentOctave(octave);
         this.setPreviousOctave(0);
@@ -52,9 +52,9 @@ class ArpeggioGenerator extends MusicObject
         this.#direction = direction === "ascending" ? "ASCENDING" : "DESCENDING";
     }
 
-    setScale(scale)
+    setScale(scale, negativeHarmony)
     {
-        this.#scale = new Scale(this.getRoot(), scale);
+        this.#scale = new Scale(this.getRoot(), scale, negativeHarmony);
     }
 
     getScale()
