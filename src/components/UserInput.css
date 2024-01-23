@@ -23,6 +23,20 @@ button
 
 }
 
+input[type=checkbox]
+{
+    margin: 1rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: black;
+    margin: auto;
+}
+
+input[type=checkbox]:checked
+{
+    accent-color: black;
+}
+
 button:hover
 {
     color: yellow;
@@ -69,4 +83,6 @@ button:disabled:hover
         width: 100%;
         margin: 1rem auto 1rem auto;
     }
+
+
 }

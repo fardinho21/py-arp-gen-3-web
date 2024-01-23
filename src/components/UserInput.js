@@ -52,6 +52,9 @@ const UserInput = (props) =>
                 <option value="alt">Altered</option>
                 <option value="wht">Whole Tone</option>
                 <option value="dim">Diminished</option>                
+                {/* Tier I */}
+                <option value="pentamajor">Pentatonic Major</option>                
+                <option value="pentaminor">Pentatonic Minor</option>                
             </select>
 
             <label htmlFor="starting-string">Starting String: </label>
@@ -108,12 +111,14 @@ const UserInput = (props) =>
                 <option value="ascending" default={true}>Ascending</option>
                 <option value="descending">Descending</option>
             </select>
-            
 
+            {/* Tier II */}
+            <label htmlFor="negative-harmony">Negative Harmony: </label>
+            <input type="checkbox" id="negative-harmony"></input>
+            
             <button id="final-step" disabled={props.generateButtonDisabled} onClick={props.onGenerateArpeggio}>Generate!</button>
 
             {/* Tier I */}
-            {/* TODO: play button should be disabled when */}
             <button id="final-step" disabled={props.playButtonDisabled} onClick={props.onGenerateSound}> Play </button> 
             
         </div>
