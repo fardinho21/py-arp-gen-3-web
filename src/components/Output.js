@@ -1,4 +1,5 @@
-import "./Output.css"
+import "./Output.css";
+import ListElement from "./ListElement";
 
 const Output = (props) => 
 {
@@ -8,7 +9,7 @@ const Output = (props) =>
                 {props.arpeggio.map(e =>  e.length > 5 ? <p>{e}</p>: null)}
             </div>
         </div>
-    )
-}
+    );
+};
 
 export default Output;

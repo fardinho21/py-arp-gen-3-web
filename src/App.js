@@ -232,7 +232,7 @@ class App extends Component
           {/* Tier I */}
           <div className="history">
             <HistoryOutput requestHistory={this.state.requestHistory}/> 
-            {/* TODO: make history list-items, selectable and playable */}
+            {/* TODO: make history list-items, selectable and playable  WIP*/}
           </div>
 
         </div> 

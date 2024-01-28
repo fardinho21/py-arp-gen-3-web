@@ -3,6 +3,10 @@ import MusicObject from "./MusicObject.js";
 import Scale from  "./Scale.js";
 import Fretboard from './Fretboard.js';
 
+/*
+class ArpeggioGenerator
+Provides needed functions to generate 4-note arpeggios. 
+*/
 class ArpeggioGenerator extends MusicObject
 {
 
@@ -202,6 +206,10 @@ class ArpeggioGenerator extends MusicObject
         return this.#fretboard.toString();
     }
 
+    /*
+    For adjusting the display of the Fretboard,
+    to fix visual bugs related to displaying the Fretboard.
+    */
     evenOutFretboardDisplay()
     {
         var saveThis = {};

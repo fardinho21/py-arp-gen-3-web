@@ -23,7 +23,7 @@ button, input[type="button"]
 
 }
 
-input[type=checkbox]
+input[type="checkbox"]
 {
     margin: 1rem;
     width: 1.5rem;
@@ -33,7 +33,7 @@ input[type=checkbox]
     
 }
 
-input[type=checkbox]:checked
+input[type="checkbox"]:checked
 {
     accent-color: black;
 }
