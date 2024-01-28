@@ -1,9 +1,9 @@
-import "./ArpeggioOutput.css"
+import "./Output.css"
 
-const ArpeggioOutput = (props) => 
+const Output = (props) => 
 {
     return(
-        <div className="ArpeggioOutput">
+        <div className="Output">
             <div className="output-wrapper">
                 {props.arpeggio.map(e =>  e.length > 5 ? <p>{e}</p>: null)}
             </div>
@@ -11,4 +11,4 @@ const ArpeggioOutput = (props) =>
     )
 }
 
-export default ArpeggioOutput;
+export default Output;

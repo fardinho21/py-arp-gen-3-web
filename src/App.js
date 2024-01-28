@@ -1,7 +1,7 @@
 import './App.css';
 import { Component } from 'react';
 import UserInput from './components/UserInput';
-import ArpeggioOutput from './components/ArpeggioOutput';
+import Output from './components/Output.js';
 import HistoryOutput from './components/HistoryOutput.js';
 import UsersOnline from './components/UsersOnline.js';
 import Modal from './components/Modal';
@@ -198,15 +198,18 @@ class App extends Component
         } */}
         <div className='header'>
           <div className="main-title">
-            {this.state.selectedPage == "ATG" && <><h2>Arpeggio </h2> <h4>tab</h4> <h2>generato&#205;</h2></>}
-            {this.state.selectedPage == "CSM" && <><h2>Chord</h2> <h4>sequence</h4> <h2>maker&#205;</h2></>}
+            {this.state.selectedPage == "ATG" && 
+              <><h2>Arpeggio </h2> <h4>tab</h4> <h2>generato&#205;</h2></>}
+            {this.state.selectedPage == "CSM" && 
+              <><h2>Chord</h2> <h4>sequence</h4> <h2>maker&#205;</h2></>}
           </div>
           <div className='nav-menu'>
             <input type="button" onClick={this.navigateToPage} value="ATG"/>
             <input type="button" onClick={this.navigateToPage} value="CSM"/> {/* Tier 1 */}
           </div>
         </div>
-  
+        
+        {/* Content Start */}
         <div className='content'>
           <div className='input'>
             <UserInput 
@@ -216,18 +219,25 @@ class App extends Component
               togglePlayButton={this.togglePlayButton}
               onGenerateArpeggio={this.onGenerateArpeggio} 
               onGenerateSound={this.generateSound}
-              onSelect={this.onSelect} selectedInput={this.state.selectedInput}/>
+              onSelect={this.onSelect} selectedInput={this.state.selectedInput}
+              selectedPage={this.state.selectedPage}/>
+              {/* TODO: add controls and relevant functions for CSM to UserInput */}
           </div>
+
           <div className='output'>
-            <ArpeggioOutput arpeggio={this.state.arpeggio}/>
+            <Output arpeggio={this.state.arpeggio}/> 
+            {/* TODO: make output display chord sequences */}
           </div>
 
           {/* Tier I */}
           <div className="history">
-            <HistoryOutput requestHistory={this.state.requestHistory}/>
+            <HistoryOutput requestHistory={this.state.requestHistory}/> 
+            {/* TODO: make history list-items, selectable and playable */}
           </div>
 
-        </div>
+        </div> 
+        {/* Content End */}
+        
         {/* style this so that its fixed at the bottom of the screen */}
         <UsersOnline /> 
       </div>
