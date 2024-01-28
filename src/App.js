@@ -28,7 +28,8 @@ class App extends Component
       arpeggio: [],
       requestHistory: [],
       toneJSNoteList: [],
-      audioServiceLoaded: false
+      audioServiceLoaded: false,
+      selectedPage: "ATG"
     };
 
     this.displayModal = this.displayModal.bind(this);
@@ -40,6 +41,7 @@ class App extends Component
     this.onSelect = this.onSelect.bind(this);
     this.onGenerateArpeggio = this.onGenerateArpeggio.bind(this);
     this.generateSound = this.generateSound.bind(this);
+    this.navigateToPage = this.navigateToPage.bind(this);
   }
 
   componentWillUnmount()
@@ -171,6 +173,18 @@ class App extends Component
    });
   }
 
+  navigateToPage(event)
+  {
+    if (event.target.value == "ATG")
+    {
+      this.setState({selectedPage : event.target.value});
+    }
+    else if (event.target.value == "CSM")
+    {
+      this.setState({selectedPage: event.target.value});
+    }
+  }
+
   render () 
   {
     return (
@@ -183,7 +197,14 @@ class App extends Component
           
         } */}
         <div className='header'>
-          <h2>Arpeggio </h2> <h4>tab</h4> <h2>generato&#205;</h2>
+          <div className="main-title">
+            {this.state.selectedPage == "ATG" && <><h2>Arpeggio </h2> <h4>tab</h4> <h2>generato&#205;</h2></>}
+            {this.state.selectedPage == "CSM" && <><h2>Chord</h2> <h4>sequence</h4> <h2>maker&#205;</h2></>}
+          </div>
+          <div className='nav-menu'>
+            <input type="button" onClick={this.navigateToPage} value="ATG"/>
+            <input type="button" onClick={this.navigateToPage} value="CSM"/> {/* Tier 1 */}
+          </div>
         </div>
   
         <div className='content'>

@@ -11,7 +11,7 @@ select
     background: black;
 }
 
-button
+button, input[type="button"]
 {
     padding: 1rem;
     transition: 1s;
@@ -38,7 +38,7 @@ input[type=checkbox]:checked
     accent-color: black;
 }
 
-button:hover
+button:hover, input[type="button"]:hover
 {
     color: yellow;
     background: radial-gradient(transparent, rgba(0,0,0,0.5), red 100%);
@@ -47,7 +47,7 @@ button:hover
     cursor: pointer;
 }
 
-button:disabled
+button:disabled, input[type="button"]:disabled
 {
     color: grey;
     transition: 0;

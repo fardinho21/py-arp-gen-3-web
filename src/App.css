@@ -38,6 +38,19 @@
   margin-left: auto;
   margin-right: auto;
   text-align: center;
+  flex-direction: column;
+
+}
+
+.main-title, .nav-menu
+{
+  display: flex;
+  flex-direction: row;
+}
+
+.nav-menu
+{
+  justify-content: center;
 }
 
 h2
@@ -73,7 +86,7 @@ label
   color: gold;
   font-family: 'Courier New', Courier, monospace;
 }
-
+/* CONTROL ELEMNENT STYLES */
 select
 {
   text-align-last: center;
@@ -97,6 +110,7 @@ option
 }
 
 
+/* MEDIA QUERIES */
 @media (max-width: 700px)
 {
  .header > *
