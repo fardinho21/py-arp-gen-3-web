@@ -4,8 +4,6 @@ import ListElement from "./ListElement";
 
 const HistoryOutput = (props) => 
 {
-
-
     return(
         <div className="HistoryOutput">
             {

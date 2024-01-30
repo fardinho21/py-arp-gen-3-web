@@ -179,7 +179,7 @@ class App extends Component
     {
       this.setState({selectedPage : event.target.value});
     }
-    else if (event.target.value == "CSM")
+    else if (event.target.value == "MTM")
     {
       this.setState({selectedPage: event.target.value});
     }
@@ -200,12 +200,12 @@ class App extends Component
           <div className="main-title">
             {this.state.selectedPage == "ATG" && 
               <><h2>Arpeggio </h2> <h4>tab</h4> <h2>generato&#205;</h2></>}
-            {this.state.selectedPage == "CSM" && 
-              <><h2>Chord</h2> <h4>sequence</h4> <h2>maker&#205;</h2></>}
+            {this.state.selectedPage == "MTM" && 
+              <><h2>Melody</h2> <h4>tab</h4> <h2>maker&#205;</h2></>}
           </div>
           <div className='nav-menu'>
             <input type="button" onClick={this.navigateToPage} value="ATG"/>
-            <input type="button" onClick={this.navigateToPage} value="CSM"/> {/* Tier 1 */}
+            <input type="button" onClick={this.navigateToPage} value="MTM"/> {/* Tier 1 */}
           </div>
         </div>
         
@@ -221,7 +221,7 @@ class App extends Component
               onGenerateSound={this.generateSound}
               onSelect={this.onSelect} selectedInput={this.state.selectedInput}
               selectedPage={this.state.selectedPage}/>
-              {/* TODO: add controls and relevant functions for CSM to UserInput */}
+              {/* TODO: add controls and relevant functions for MTM to UserInput */}
           </div>
 
           <div className='output'>

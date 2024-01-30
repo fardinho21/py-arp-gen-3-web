@@ -124,6 +124,4 @@ class Scale extends MusicObject
     }
 }
 
-
-
 export default Scale;

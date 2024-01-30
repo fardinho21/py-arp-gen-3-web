@@ -121,15 +121,69 @@ const UserInput = (props) => {
                     {/* Tier I */}
                     <button id="final-step" disabled={props.playButtonDisabled} onClick={props.onGenerateSound}> Play </button>
 
+                    {/* Tier II */}
                     <button id="midi-output" disabled={true}>MIDI</button>
                 </>
             } {/* ATG end */}
 
-            {props.selectedInput == "CSM" &&
+            {props.selectedPage == "MTM" &&
                 <>
-                    <p>Chord Sequence Maker</p>
+                    {/*Free Tier*/}
+                    <label htmlFor="note">Root Note: </label>
+                    <select defaultValue={props.selectedInput.note} onChange={props.onSelect} id="note" name="note">
+                        <option value="" defaultValue={true}>---</option>
+                        <option value="C">(C,B#)</option>
+                        <option value="C#">(C#,Db)</option>
+                        <option value="D">(D)</option>
+                        <option value="D#">(D#,Eb)</option>
+                        <option value="E">(E)</option>
+                        <option value="F">(F,E#)</option>
+                        <option value="F#">(F#,Gb)</option>
+                        <option value="G">(G)</option>
+                        <option value="G#">(G#,Ab)</option>
+                        <option value="A">(A)</option>
+                        <option value="A#">(A#,Bb)</option>
+                        <option value="B">(B,Cb)</option>
+                    </select>
+
+                    <label htmlFor="scale">Scale: </label>
+                    <select value={props.selectedInput.scale} onChange={props.onSelect} id="scale" name="scale">
+                        <option value="" defaultValue={true}>---</option>
+                        <option value="ion">Ionian</option>
+                        <option value="dor">Dorian</option>
+                        <option value="phr">Phrygian</option>
+                        <option value="lyd">Lydian</option>
+                        <option value="myx">Mixolydian</option>
+                        <option value="aeo">Aeolian</option>
+                        <option value="loc">Locrian</option>
+                        <option value="mel">Melodic Minor</option>
+                        <option value="har">Harmonic Minor</option>
+                        <option value="aug">Augmented</option>
+                        <option value="alt">Altered</option>
+                        <option value="wht">Whole Tone</option>
+                        <option value="dim">Diminished</option>
+
+                        {/* Tier I */}
+                        <option value="pentamajor">Pentatonic Major</option>
+                        <option value="pentaminor">Pentatonic Minor</option>
+                    </select>
+
+                    <label htmlFor="starting-octave">Starting Octave: </label>
+                    <select value={props.selectedInput.octave} onChange={props.onSelect} id="starting-octave"></select>
+
+                    <label htmlFor="fret-note">Fret or Note: </label>
+                    <select value={props.selectedInput.fretOrNote} onChange={props.onSelect} id="fret-note" name="fret-note">
+                        <option value="---" defaultValue={true}>---</option>
+                        <option value="number">Fret</option>
+                        <option value="note">Note</option>
+                    </select>
+
+                    <button id="final-step" disabled={false} onClick={()=>{console.log("add melody block")}}>Add Melody Block!</button>
+
+                    <button id="final-step" disabled={true} onClick={()=>{console.log("play melody")}}> Play </button>
+
                 </>
-            } {/* CSM end */}
+            } {/* MTM end */}
 
 
         </div>
