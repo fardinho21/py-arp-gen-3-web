@@ -20,7 +20,7 @@ class App extends Component
     super(props);
     this.state = 
     {
-      selectedInput: {note:"---", direction: "ASCENDING", scale:"---",stringIndex:"---",octave:"---",fretOrNote:"---"},
+      selectedInput: {note:"A", direction: "ASCENDING", scale:"aeo",stringIndex:"0",octave:"2",fretOrNote:"number"},
       submitUserInputButtonDisabled: true,
       playButtonDisabled: true,
       displayModal: false,
@@ -168,18 +168,18 @@ class App extends Component
       sequence.push(tosynth)
     });
     // console.log(sequence);
+    // let now = Tone.Time();
     let currentTime = 0;
     sequence.map((note, index) => {
-      var now = Tone.Time();
+      console.log(currentTime);
       var osc  = new Tone.FMOscillator(note, "sawtooth").toDestination();
       osc.partials = [1, 0.6, 0.4, 0.3, 0.2, 0.1];
       osc.connect(distortion);
-      osc.sync();
-      osc.start(now);
+      osc.start("+"+currentTime.toString());
       // osc.start();
       // synth.triggerAttackRelease(note,"8n", now + currentTime);
       currentTime+= Tone.Time("8n").toSeconds();
-      osc.stop(now + currentTime);
+      osc.stop("+"+currentTime.toString());
    });
   }
 
