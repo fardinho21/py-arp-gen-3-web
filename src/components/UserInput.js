@@ -77,9 +77,7 @@ const UserInput = (props) => {
                                 <option value="2">2</option>
                                 <option value="3">3</option>
                             </>
-
                         }
-
                         {(props.selectedInput.stringIndex === "2" ||
                             props.selectedInput.stringIndex === "3" ||
                             props.selectedInput.stringIndex === "4" ||
@@ -116,7 +114,7 @@ const UserInput = (props) => {
                     <label htmlFor="negative-harmony">Negative Harmony: </label>
                     <input type="checkbox" id="negative-harmony"></input>
 
-                    <button id="final-step" disabled={props.generateButtonDisabled} onClick={props.onGenerateArpeggio}>Generate!</button>
+                    <button id="final-step" disabled={props.submitUserInputButtonDisabled} onClick={props.onSubmitUserInput}>Generate!</button>
 
                     {/* Tier I */}
                     <button id="final-step" disabled={props.playButtonDisabled} onClick={props.onGenerateSound}> Play </button>
@@ -168,8 +166,14 @@ const UserInput = (props) => {
                         <option value="pentaminor">Pentatonic Minor</option>
                     </select>
 
-                    <label htmlFor="starting-octave">Starting Octave: </label>
-                    <select value={props.selectedInput.octave} onChange={props.onSelect} id="starting-octave"></select>
+                    <label htmlFor="starting-octave">Octave: </label>
+                    <select value={props.selectedInput.octave} onChange={props.onSelect} id="starting-octave">
+                        <option value="---" defaultValue={true}>---</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
 
                     <label htmlFor="fret-note">Fret or Note: </label>
                     <select value={props.selectedInput.fretOrNote} onChange={props.onSelect} id="fret-note" name="fret-note">

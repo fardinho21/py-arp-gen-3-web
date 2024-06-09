@@ -21,7 +21,7 @@ class App extends Component
     this.state = 
     {
       selectedInput: {note:"---", direction: "ASCENDING", scale:"---",stringIndex:"---",octave:"---",fretOrNote:"---"},
-      generateButtonDisabled: true,
+      submitUserInputButtonDisabled: true,
       playButtonDisabled: true,
       displayModal: false,
       modalDisplayInterval: this.setModalDisplayInterval(),
@@ -39,7 +39,7 @@ class App extends Component
     this.togglePlayButton = this.togglePlayButton.bind(this);
     this.onModalExitButtonClick = this.onModalExitButtonClick.bind(this);
     this.onSelect = this.onSelect.bind(this);
-    this.onGenerateArpeggio = this.onGenerateArpeggio.bind(this);
+    this.onSubmitUserInput = this.onSubmitUserInput.bind(this);
     this.generateSound = this.generateSound.bind(this);
     this.navigateToPage = this.navigateToPage.bind(this);
   }
@@ -77,7 +77,7 @@ class App extends Component
 
   toggleGenerateButton(value)
   {
-    this.setState({generateButtonDisabled: value});
+    this.setState({submitUserInputButtonDisabled: value});
   }
 
   togglePlayButton(value)
@@ -118,7 +118,7 @@ class App extends Component
     }
   }
 
-  async onGenerateArpeggio(event)
+  async onSubmitUserInput(event)
   {
     event.stopPropagation();
     event.preventDefault();
@@ -214,10 +214,10 @@ class App extends Component
           <div className='input'>
             <UserInput 
               playButtonDisabled={this.state.playButtonDisabled}
-              generateButtonDisabled={this.state.generateButtonDisabled} 
+              submitUserInputButtonDisabled={this.state.submitUserInputButtonDisabled} 
               toggleGenerateButton={this.toggleGenerateButton} 
               togglePlayButton={this.togglePlayButton}
-              onGenerateArpeggio={this.onGenerateArpeggio} 
+              onSubmitUserInput={this.onSubmitUserInput} 
               onGenerateSound={this.generateSound}
               onSelect={this.onSelect} selectedInput={this.state.selectedInput}
               selectedPage={this.state.selectedPage}/>
