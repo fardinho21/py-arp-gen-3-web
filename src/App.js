@@ -155,21 +155,31 @@ class App extends Component
 
   async generateSound()
   { 
-    var synth = new Tone.Synth().toDestination();
+    // var synth = new Tone.FMSynth().toDestination();
+    var distortion = new Tone.Distortion().toDestination();
+    // synth.connect(distortion);
     var sequence = [];
 
     await this.state.toneJSNoteList.map((tjs, index) => {
       var note = tjs[0].length == 2 ? tjs[0][0]:tjs[0];
+      // console.log(note);
       var octavestring = String(tjs[1]);
       var tosynth = note + octavestring;
       sequence.push(tosynth)
     });
-    console.log(sequence);
-    let now = Tone.Time();
+    // console.log(sequence);
     let currentTime = 0;
     sequence.map((note, index) => {
-      synth.triggerAttackRelease(note,"8n", now + currentTime);
+      var now = Tone.Time();
+      var osc  = new Tone.FMOscillator(note, "sawtooth").toDestination();
+      osc.partials = [1, 0.6, 0.4, 0.3, 0.2, 0.1];
+      osc.connect(distortion);
+      osc.sync();
+      osc.start(now);
+      // osc.start();
+      // synth.triggerAttackRelease(note,"8n", now + currentTime);
       currentTime+= Tone.Time("8n").toSeconds();
+      osc.stop(now + currentTime);
    });
   }
 
