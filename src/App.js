@@ -155,9 +155,9 @@ class App extends Component
 
   async generateSound()
   { 
-    // var synth = new Tone.FMSynth().toDestination();
+    var synth = new Tone.FMSynth().toDestination();
     var distortion = new Tone.Distortion().toDestination();
-    // synth.connect(distortion);
+    synth.connect(distortion);
     var sequence = [];
 
     await this.state.toneJSNoteList.map((tjs, index) => {
@@ -168,16 +168,14 @@ class App extends Component
       sequence.push(tosynth)
     });
     // console.log(sequence);
-    // let now = Tone.Time();
+    let now = Tone.Time();
     let currentTime = 0;
     sequence.map((note, index) => {
-      console.log(currentTime);
       var osc  = new Tone.FMOscillator(note, "sawtooth").toDestination();
-      osc.partials = [1, 0.6, 0.4, 0.3, 0.2, 0.1];
+      osc.partials = [1, 0.9, 0.7, 0.6, 0.5, 0.4];
       osc.connect(distortion);
       osc.start("+"+currentTime.toString());
-      // osc.start();
-      // synth.triggerAttackRelease(note,"8n", now + currentTime);
+      synth.triggerAttackRelease(note,"8n", now + currentTime);
       currentTime+= Tone.Time("8n").toSeconds();
       osc.stop("+"+currentTime.toString());
    });
@@ -231,11 +229,10 @@ class App extends Component
               onGenerateSound={this.generateSound}
               onSelect={this.onSelect} selectedInput={this.state.selectedInput}
               selectedPage={this.state.selectedPage}/>
-              {/* TODO: add controls and relevant functions for MTM to UserInput */}
           </div>
 
           <div className='output'>
-            <Output arpeggio={this.state.arpeggio}/> 
+            <Output arpeggio={this.state.arpeggio} selectedPage={this.state.selectedPage}/> 
             {/* TODO: make output display chord sequences */}
           </div>
 
