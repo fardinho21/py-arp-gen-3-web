@@ -10,13 +10,12 @@ const UserInput = (props) => {
             props.selectedInput.octave !== "---" &&
             props.selectedInput.fretOrNote !== "---") {
             props.toggleGenerateButton(false);
-            props.togglePlayButton(false);
         }
     }, [props.selectedInput])
 
     return (
         <div className="UserInput">
-            {props.selectedPage == "ATG" &&
+            {props.selectedPage === "ATG" &&
                 <>
                     {/* Free Tier */}
                     <label htmlFor="note">Root Note: </label>
@@ -111,20 +110,20 @@ const UserInput = (props) => {
                     </select>
 
                     {/* Tier II */}
-                    <label htmlFor="negative-harmony">Negative Harmony: </label>
-                    <input type="checkbox" id="negative-harmony"></input>
+                    {/* <label htmlFor="negative-harmony">Negative Harmony: </label>
+                    <input type="checkbox" id="negative-harmony"></input> */}
 
                     <button id="final-step" disabled={props.submitUserInputButtonDisabled} onClick={props.onSubmitUserInput}>Generate!</button>
 
                     {/* Tier I */}
-                    <button id="final-step" disabled={props.playButtonDisabled} onClick={props.onGenerateSound}> Play </button>
+                    {/* <button id="final-step" disabled={props.playButtonDisabled} onClick={props.onGenerateSound}> Play </button> */}
 
                     {/* Tier II */}
-                    <button id="midi-output" disabled={true}>MIDI</button>
+                    {/* <button id="midi-output" disabled={true}>MIDI</button> */}
                 </>
             } {/* ATG end */}
 
-            {props.selectedPage == "MTM" &&
+            {props.selectedPage === "MTM" &&
                 <>
                     {/*Free Tier*/}
                     <label htmlFor="note">Root Note: </label>

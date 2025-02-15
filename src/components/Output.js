@@ -1,5 +1,5 @@
 import "./Output.css";
-import ListElement from "./ListElement";
+// import ListElement from "./ListElement";
 import { Component } from "react";
 
 class Output extends Component
@@ -15,14 +15,14 @@ class Output extends Component
     {
      return(
         <div className="Output">
-            {this.state.selectedPage == "ATG" &&
+            {this.state.selectedPage === "ATG" &&
                 <>
                     <div className="output-wrapper">
                         {this.state.arpeggio.map(e =>  e.length > 5 ? <p>{e}</p>: null)}
                     </div>    
                 </>
             }
-            {this.state.selectedPage == "MTM" &&
+            {this.state.selectedPage === "MTM" &&
                 <>
                     <div className="melody-tab-maker">
                         <p>Melody Maker</p>

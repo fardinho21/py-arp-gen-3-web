@@ -10,7 +10,6 @@ Provides needed functions to generate 4-note arpeggios.
 class ArpeggioGenerator extends MusicObject
 {
 
-    #toneJSNoteList = [];
 
     #previousString = null;
     #previousFretIndex = -1;
@@ -175,7 +174,6 @@ class ArpeggioGenerator extends MusicObject
                         determinedString = noteOctaveAndGuitarStringForNextArpNotePosition[1];
                         didWePopAndCursorPosition = determinedString.noteOctaveToFretRepresentation(arpNote, determinedOctave, this.#fretboard.getCursor());
                         /* add note and octave to list of notes to play using Tone.*/
-                        this.#toneJSNoteList.push([arpNote, this.#currentOctave]);
                         if (didWePopAndCursorPosition[0])
                         {
                             didWePopAndCursorPosition = [];
@@ -279,10 +277,7 @@ class ArpeggioGenerator extends MusicObject
         return [-1,-1];
     }
 
-    getToneJSNoteList()
-    {
-        return this.#toneJSNoteList;
-    }
+
 }
 
 export default ArpeggioGenerator;

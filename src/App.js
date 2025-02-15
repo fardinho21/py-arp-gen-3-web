@@ -3,17 +3,14 @@ import { Component } from 'react';
 import UserInput from './components/UserInput';
 import Output from './components/Output.js';
 import HistoryOutput from './components/HistoryOutput.js';
-import UsersOnline from './components/UsersOnline.js';
-import Modal from './components/Modal';
+// import UsersOnline from './components/UsersOnline.js';
+// import Modal from './components/Modal';
 import ArpeggioGenerator from "./services/nodejs-arp-gen/ArpeggioGenerator.js"
-import * as Tone from "tone";
 
 class App extends Component 
 {
 
   state = {};
-  #oscillator = {};
-  #part = {};
 
   constructor(props)
   {
@@ -27,8 +24,6 @@ class App extends Component
       modalDisplayInterval: this.setModalDisplayInterval(),
       arpeggio: [],
       requestHistory: [],
-      toneJSNoteList: [],
-      audioServiceLoaded: false,
       selectedPage: "ATG"
     };
 
@@ -40,7 +35,6 @@ class App extends Component
     this.onModalExitButtonClick = this.onModalExitButtonClick.bind(this);
     this.onSelect = this.onSelect.bind(this);
     this.onSubmitUserInput = this.onSubmitUserInput.bind(this);
-    this.generateSound = this.generateSound.bind(this);
     this.navigateToPage = this.navigateToPage.bind(this);
   }
 
@@ -128,13 +122,11 @@ class App extends Component
     var startingOctave= document.getElementById("starting-octave").value;
     var fretOrNote= document.getElementById("fret-note").value;
     var direction= document.getElementById("direction").value;
-    var negativeHarmony= document.getElementById("negative-harmony").checked;
-    console.log(negativeHarmony);
+    // var negativeHarmony= document.getElementById("negative-harmony").checked;
     //generate the pattern
-    var arpGen = new ArpeggioGenerator(note, scale, startingString, startingOctave, direction, "HORIZONTAL", 6, "EADGBE", fretOrNote, negativeHarmony);
+    var arpGen = new ArpeggioGenerator(note, scale, startingString, startingOctave, direction, "HORIZONTAL", 6, "EADGBE", fretOrNote/*, negativeHarmony*/);
 
     //grab the notes generated
-    this.setState({toneJSNoteList: arpGen.getToneJSNoteList()});
 
     var arpGenPromise = new Promise((resolve, reject) => {
       resolve(arpGen.arpeggiateScale());
@@ -153,41 +145,14 @@ class App extends Component
     });
   }
 
-  async generateSound()
-  { 
-    var synth = new Tone.FMSynth().toDestination();
-    var distortion = new Tone.Distortion().toDestination();
-    synth.connect(distortion);
-    var sequence = [];
-
-    await this.state.toneJSNoteList.map((tjs, index) => {
-      var note = tjs[0].length == 2 ? tjs[0][0]:tjs[0];
-      // console.log(note);
-      var octavestring = String(tjs[1]);
-      var tosynth = note + octavestring;
-      sequence.push(tosynth)
-    });
-    // console.log(sequence);
-    let now = Tone.Time();
-    let currentTime = 0;
-    sequence.map((note, index) => {
-      var osc  = new Tone.FMOscillator(note, "sawtooth").toDestination();
-      osc.partials = [1, 0.9, 0.7, 0.6, 0.5, 0.4];
-      osc.connect(distortion);
-      osc.start("+"+currentTime.toString());
-      synth.triggerAttackRelease(note,"8n", now + currentTime);
-      currentTime+= Tone.Time("8n").toSeconds();
-      osc.stop("+"+currentTime.toString());
-   });
-  }
 
   navigateToPage(event)
   {
-    if (event.target.value == "ATG")
+    if (event.target.value === "ATG")
     {
       this.setState({selectedPage : event.target.value});
     }
-    else if (event.target.value == "MTM")
+    else if (event.target.value === "MTM")
     {
       this.setState({selectedPage: event.target.value});
     }
@@ -206,14 +171,14 @@ class App extends Component
         } */}
         <div className='header'>
           <div className="main-title">
-            {this.state.selectedPage == "ATG" && 
+            {this.state.selectedPage === "ATG" && 
               <><h2>Arpeggio </h2> <h4>tab</h4> <h2>generato&#205;</h2></>}
-            {this.state.selectedPage == "MTM" && 
+            {this.state.selectedPage === "MTM" && 
               <><h2>Melody</h2> <h4>tab</h4> <h2>maker&#205;</h2></>}
           </div>
           <div className='nav-menu'>
-            <input type="button" onClick={this.navigateToPage} value="ATG"/>
-            <input type="button" onClick={this.navigateToPage} value="MTM"/> {/* Tier 1 */}
+            {/* <input type="button" onClick={this.navigateToPage} value="ATG"/> */}
+            {/*<input type="button" onClick={this.navigateToPage} value="MTM"/> /*}{/* Tier 1 */}
           </div>
         </div>
         
@@ -226,15 +191,14 @@ class App extends Component
               toggleGenerateButton={this.toggleGenerateButton} 
               togglePlayButton={this.togglePlayButton}
               onSubmitUserInput={this.onSubmitUserInput} 
-              onGenerateSound={this.generateSound}
               onSelect={this.onSelect} selectedInput={this.state.selectedInput}
               selectedPage={this.state.selectedPage}/>
           </div>
 
-          <div className='output'>
-            <Output arpeggio={this.state.arpeggio} selectedPage={this.state.selectedPage}/> 
+          {/* <div className='output'> */}
+            {/* <Output arpeggio={this.state.arpeggio} selectedPage={this.state.selectedPage}/>  */}
             {/* TODO: make output display chord sequences */}
-          </div>
+          {/* </div> */}
 
           {/* Tier I */}
           <div className="history">
@@ -246,7 +210,7 @@ class App extends Component
         {/* Content End */}
         
         {/* style this so that its fixed at the bottom of the screen */}
-        <UsersOnline /> 
+        {/* <UsersOnline />  */}
       </div>
     )
   }
