@@ -115,7 +115,7 @@ option
 /* MEDIA QUERIES */
 @media (max-width: 700px)
 {
- .header > *
+ .header > .main-title > h2
  {
   font-size: 50px;
  }
@@ -123,7 +123,7 @@ option
 
 @media (max-width: 425px)
 {
- .header > *
+ .header > .main-title > h2, h4
  {
   font-size: 25px;
  }
